@@ -21,58 +21,13 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 
 | Service Name | Platform | Coverage | Presentation | Duration | Scope |
 | --- | --- | --- | --- | --- | --- |
-| KakaoTalk Group Chat | Mobile/Web | Department-specific | List | Indefinite | Student
-Council
-Events /
-Department-
-specific
-Events /
-Major
-Schoolwide
-Events |
-| Everytime | Mobile/Web | All registered SNU
-students | List | Indefinite | Student
-Council
-Events /
-Student-
-organized
-Events /
-Major
-Schoolwide
-Events |
-| Departmental Websites | Web | Department-specific | List | Indefinite | Department-
-specific
-Events /
-Major
-Schoolwide
-Events |
-| Email | Mobile/Web | All SNU students | List | Indefinite | Major
-Schoolwide
-Events /
-Department-
-specific
-Events / All
-Internal
-Academic
-Seminars /
-Academic
-Events |
-| Student Council Calendar | Web | Club Organizers | Calendar | Only during recruitment period | Student- organized Events |
-| Haengsha | Mobile | All registered SNU
-students | List & Calendar | One Year | Student-
-organized
-Events /
-Major
-Schoolwide
-Events /
-Department-
-specific
-Events / All
-Internal
-Academic
-Seminars /
-Academic
-Events |
+| KakaoTalk Group Chat | Mobile/Web | Department-specific | List | Indefinite | Student Council Events / Department-specific Events / Major Schoolwide Events |
+| Everytime | Mobile/Web | All registered SNU students | List | Indefinite | Student Council Events / Student-organized Events / Major Schoolwide Events |
+| Departmental Websites | Web | Department-specific | List | Indefinite | Department-specific Events / Major Schoolwide Events |
+| Email | Mobile/Web | All SNU students | List | Indefinite | Major Schoolwide Events / Department-specific Events / All Internal Academic Seminars / Academic Events |
+| Student Council Calendar | Web | Club Organizers | Calendar | Only during recruitment period | Student-organized Events |
+| Haengsha | Mobile | All registered SNU students | List & Calendar | One Year | Student-organized Events / Major
+Schoolwide Events / Department-specific Events / All Internal Academic Seminars / Academic Events |
 
 # Functional Requirements
 
