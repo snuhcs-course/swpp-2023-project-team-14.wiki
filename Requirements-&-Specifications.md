@@ -69,8 +69,10 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Success end | User can access the public calendar page.  |
 | Failure end | Redirect to the first page. |
 | Trigger | User clicks “회원가입하기” on the main page and clicks “개인 유저 가입하기”. |
-| Main success scenario | """ Scenario:
+| Main success scenario | Scenario:
+
     1. Verify via SNU email
+
         1. The main page shows a form for SNU email.
         2. A user writes the SNU email address and clicks a “인증번호 발송” button.
             1. The SNU id is automatically set as the user’s id.
