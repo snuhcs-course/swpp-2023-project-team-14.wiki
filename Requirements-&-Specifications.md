@@ -30,6 +30,8 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 
 # Functional Requirements
 
+## Story #1: User Page
+
 ## Story #1-1: Sign up as an individual user.
 
 ### User story
@@ -133,7 +135,7 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Extensions (error scenarios) | Redirect to the first page |
 | Variations (alternative scenarios) | - |
 
-## Story #2: Sign in
+## Story #1-3: Sign in
 
 ### User story
 
@@ -172,7 +174,7 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 2. The user does not fill ID or password. |
 | Variations (alternative scenarios) | - |
 
-## Story #3: Reset password when forgotten
+## Story #1-4: Reset password when forgotten
 
 ### User story
 
@@ -223,9 +225,83 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 2. The user does not fill email. |
 | Variations (alternative scenarios) | - |
 
-## Story #4: Home Page
+## Story #1-5: Change the password
 
-## Story #4.1 : Scroll event list
+### User story
+
+`As a` student eager to change the password,
+
+`I can` set another password and click the “비밀번호 변경” 버튼,
+
+`so that` I can change the password.
+
+### User Acceptance Criteria
+
+1. **Given** the user change  the password from “godti1010“ to “godti1919”  **When** the user clicks “비밀번호 변경” button **Then** the user should see “비밀번호가 변경되었습니다” and the user’s password be changed.
+
+### Use Case
+
+| Goal | User wants to change the password |
+| --- | --- |
+| Primary actor | All user |
+| Scope | Account  page |
+| Level | User |
+| Precondition | User is at the Account Screen with no modal opened |
+| Success end | user enter the current password correctly and user type another password from last one, and user change the password. |
+| Failure end | user type the current password incorrectly or user type the same password as current one or user didn’t submit appropriate password form,
+user cannot change the password |
+| Trigger | User enters Account page 
+User click the “비밀번호 변경하기” |
+| Main success scenario | 1. Change password
+    1. The account page shows a form for new password(include confirmation) and current password.
+    2. A user writes the current password
+    3. A user writes the new password and confirm the new password and then clicks a “비밀번호 변경” button.
+    4. The “비밀번호가 변경되었습니다” message appears on the same page. |
+| Extensions (error scenarios) | user cannot change the password.
+user cannot scroll down the settings |
+| Variations (alternative scenarios) | 3. User scroll the list horizontally
+  3.1 The list remains same |
+
+## Story #1-6: Account Deactivation
+
+### User story
+
+`As a` student eager to deactivate account,
+
+`I can` click the button on the page,
+
+`so that` I can deactivate account.
+
+### User Acceptance Criteria
+
+1. **Given** the user check the “동의합니다”  **When** the user clicks “확인”  **Then** the user should see “회원탈퇴가 완료되었습니다.” 
+2. **Given** the user does not check the “동의합니다”  **When** the user clicks “확인”  **Then** the “확인” should be unactivated.
+3. **Given** the user check the “동의합니다”  **When** the user clicks “취소”  **Then** nothing happens and pop down the “탈퇴하기”
+
+### Use case
+
+| Goal | User wants to deactivate account |
+| --- | --- |
+| Primary actor | All user |
+| Scope | Account  page |
+| Level | User |
+| Precondition | User is at the Account Screen with no modal opened |
+| Success end | user account deactivate |
+| Failure end | user account is not deactivate |
+| Trigger | User enters Account page 
+User click the “탈퇴하기” |
+| Main success scenario | 1. Click “탈퇴하기”
+
+    1. user see the warning message about deactivation
+    2. user check the checkbox “동의합니다”
+    3. deactivation success. |
+| Extensions (error scenarios) | user check the “동의합니다” , but deactivation failure. |
+| Variations (alternative scenarios) | 3. User scroll the list horizontally
+  3.1 The list remains same |
+
+## Story #2: Home Page
+
+## Story #2-1 : Scroll event list
 
 ### User story
 
@@ -264,7 +340,7 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Variations (alternative scenarios) | 3. User scroll the list horizontally
   3.1 The list remains same |
 
-## Story #4.2 : See detailed event information
+## Story #2-2 : See detailed event information
 
 ### User story
 
@@ -304,7 +380,7 @@ There is at least one event in event list |
 | Variations (alternative scenarios) | 3. User touches nudge item
   3.1. Item is not touchable, nothing happens |
 
-## Story #4.3: Change the category between ‘Festival’ and ‘Academic’
+## Story #2-3: Change the category between ‘Festival’ and ‘Academic’
 
 ### User story
 
@@ -343,7 +419,7 @@ There is at least one event in event list |
 | Variations (alternative scenarios) | 3. User touches the present category
   3.1 The event list stays the same. |
 
-## Story #4.4 : Change the sorting
+## Story #2-4 : Change the sorting
 
 ### User story
 
@@ -383,7 +459,7 @@ There is at least one event in event list |
 | Variations (alternative scenarios) | 4. User touches the present sorting method
   4.1 Event list stays the same. |
 
-## Story #4.5 : Change the date
+## Story #2-5 : Change the date
 
 ### User story
 
@@ -425,7 +501,7 @@ There is at least one event in event list |
 | Variations (alternative scenarios) | 3. User select today
   3.1 Home page remains same |
 
-## Story #4.6 : Use the feature ‘personalized recommendation’
+## Story #2-6: Use the feature ‘personalized recommendation’
 
 ### User story
 
@@ -463,9 +539,9 @@ There is at least one event in event list |
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
 
-## Story #5: **List View & Search**
+## Story #3: **List View & Search**
 
-## Story **#5-1: Display in List View**
+## Story **#3-1: Display in List View**
 
 ### User story
 
@@ -510,7 +586,7 @@ There is at least one event in event list |
 3. Users click individual events to view in detail.
 4. Users select filters to filter out events. |
 
-## Story **#5-2: Filtering in List View**
+## Story **#3-2: Filtering in List View**
 
 ### User story
 
@@ -551,7 +627,7 @@ There is at least one event in event list |
      1.2. When user presses “cancel”. User returns to previous list view. |
 | Variations (alternative scenarios) | - |
 
-## Story **#5-3: Searching Events in List View**
+## Story **#3-3: Searching Events in List View**
 
 ### User story
 
@@ -596,7 +672,7 @@ There is at least one event in event list |
 | Variations (alternative scenarios) | 1. User enters more than one word inside with blank space.
       1.1 Blank spaces are allowed, but we view the search word as whole. |
 
-## Story **#5-4: Viewing Events in Detail**
+## Story **#3-4: Viewing Events in Detail**
 
 ### User story
 
@@ -635,7 +711,7 @@ There is at least one event in event list |
     1.1 The user is redirected to “Post is Deleted, Try again” page |
 | Variations (alternative scenarios) | 1. User presses like, favorite, report button or leaves/likes/deletes comment. |
 
-## Story **#5-5: Press Likes, Favorites in Detailed View**
+## Story **#3-5: Press Likes, Favorites in Detailed View**
 
 ### User story
 
@@ -675,7 +751,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
 
-## Story **#5-6: Undo likes, Erase from Favorites in Detailed View**
+## Story **#3-6: Undo likes, Erase from Favorites in Detailed View**
 
 ### User story
 
@@ -713,7 +789,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
 
-## Story **#5-7: Post Comments**
+## Story **#3-7: Post Comments**
 
 ### User story
 
@@ -751,7 +827,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
 
-## Story **#5-8: Report Event**
+## Story **#3-8: Report Event**
 
 ### User story
 
@@ -792,7 +868,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
 
-## Story **#5-9: Post New Event**
+## Story **#3-9: Post New Event**
 
 ### User story
 
@@ -836,7 +912,7 @@ The scenario for pressing the like button on an event is similar, but instead of
       2.1 User is warned that it must add photos with the following file extensions (png, jpg, jpeg, HEIC, etc.) |
 | Variations (alternative scenarios) |  |
 
-## Story #6: Favorites
+## Story #4: Favorites
 
 ### User story
 
@@ -873,9 +949,9 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Extensions (error scenarios) |  |
 | Variations (alternative scenarios) |  |
 
-## Story **#7: Settings**
+## Story **#5: Settings**
 
-## Story #7-1: Change the settings
+## Story #5-1: Change the settings
 
 ### User story
 
@@ -933,7 +1009,7 @@ user cannot scroll down the settings  |
 | Variations (alternative scenarios) | 3. User scroll the list horizontally
   3.1 The list remains same |
 
-## Story #7-2: Change user preferences
+## Story #5-2: Change user preferences
 
 ### User story
 
@@ -973,89 +1049,10 @@ User click the setting change button. |
 user cannot scroll down the settings  |
 | Variations (alternative scenarios) | 3. User scroll the list horizontally
   3.1 The list remains same |
-- Actors: SNU students
-- Precondition:
-- Trigger: User enter the Account page
-- Exception:
-- Acceptance Test:
-
-## Story #7-3: Change the password
-
-### User story
-
-`As a` student eager to change the password,
-
-`I can` set another password and click the “비밀번호 변경” 버튼,
-
-`so that` I can change the password.
-
-### User Acceptance Criteria
-
-1. **Given** the user change  the password from “godti1010“ to “godti1919”  **When** the user clicks “비밀번호 변경” button **Then** the user should see “비밀번호가 변경되었습니다” and the user’s password be changed.
-
-## Use case
-
-| Goal | User wants to change the password |
-| --- | --- |
-| Primary actor | All user |
-| Scope | Account  page |
-| Level | User |
-| Precondition | User is at the Account Screen with no modal opened |
-| Success end | user enter the current password correctly and user type another password from last one, and user change the password. |
-| Failure end | user type the current password incorrectly or user type the same password as current one or user didn’t submit appropriate password form,
-user cannot change the password |
-| Trigger | User enters Account page 
-User click the “비밀번호 변경하기” |
-| Main success scenario | 1. Change password
-    1. The account page shows a form for new password(include confirmation) and current password.
-    2. A user writes the current password
-    3. A user writes the new password and confirm the new password and then clicks a “비밀번호 변경” button.
-    4. The “비밀번호가 변경되었습니다” message appears on the same page. |
-| Extensions (error scenarios) | user cannot change the password.
-user cannot scroll down the settings  |
-| Variations (alternative scenarios) | 3. User scroll the list horizontally
-  3.1 The list remains same |
-
-## Story #7-4: Account Deactivation
-
-### User story
-
-`As a` student eager to deactivate account,
-
-`I can` click the button on the page,
-
-`so that` I can deactivate account.
-
-### User Acceptance Criteria
-
-1. **Given** the user check the “동의합니다”  **When** the user clicks “확인”  **Then** the user should see “회원탈퇴가 완료되었습니다.” 
-2. **Given** the user does not check the “동의합니다”  **When** the user clicks “확인”  **Then** the “확인” should be unactivated.
-3. **Given** the user check the “동의합니다”  **When** the user clicks “취소”  **Then** nothing happens and pop down the “탈퇴하기”
-
-## Use case
-
-| Goal | User wants to deactivate account |
-| --- | --- |
-| Primary actor | All user |
-| Scope | Account  page |
-| Level | User |
-| Precondition | User is at the Account Screen with no modal opened |
-| Success end | user account deactivate |
-| Failure end | user account is not deactivate |
-| Trigger | User enters Account page 
-User click the “탈퇴하기” |
-| Main success scenario | 1. Click “탈퇴하기”
-
-    1. user see the warning message about deactivation
-    2. user check the checkbox “동의합니다”
-    3. deactivation success. |
-| Extensions (error scenarios) | user check the “동의합니다” , but deactivation failure. |
-| Variations (alternative scenarios) | 3. User scroll the list horizontally
-  3.1 The list remains same |
 
 ## Non-functional Requirements
 
-- Response latency: All recommendations should happen within 3 seconds.
+- Response latency: All recommendations should happen within 3 seconds. This standard was set based on a usability study that ensures that the likelihood of bounce does not increase. (reference: [https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/](https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/))
 - Scalability: at any time, at most 60,000 SNU affiliates are expected to be logged into the service.
 
 ## User Interface Requirements
