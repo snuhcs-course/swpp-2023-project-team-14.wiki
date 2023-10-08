@@ -21,12 +21,58 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 
 | Service Name | Platform | Coverage | Presentation | Duration | Scope |
 | --- | --- | --- | --- | --- | --- |
-| KakaoTalk Group Chat | Mobile/Web | Department-specific | List | Indefinite | Student Council Events / Department-specific Events / Major Schoolwide Events |
-| Everytime | Mobile/Web | All registered SNU students | List | Indefinite | Student Council Events / Student-organized Events / Major Schoolwide Events |
-| Departmental Websites | Web | Department-specific | List | Indefinite | Department-specific Events / Major Schoolwide Events |
-| Email | Mobile/Web | All SNU students | List | Indefinite | Major Schoolwide Events / Department-specific Events / All Internal Academic Seminars / Academic Events |
-| Student Council Calendar | Web | Club Organizers | Calendar | Only during recruitment period | Student-organized Events |
-| Haengsha | Mobile | All registered SNU students | List & Calendar | One Year | Student-organized Events / Major Schoolwide Events / Department-specific Events / All Internal Academic Seminars / Academic Events |
+| KakaoTalk Group Chat | Mobile/Web | Department-specific | List | Indefinite | Student
+Council
+Events /
+Department-
+specific
+Events /
+Major
+Schoolwide
+Events |
+| Everytime | Mobile/Web | All registered SNU
+students | List | Indefinite | Student
+Council
+Events /
+Student-
+organized
+Events /
+Major
+Schoolwide
+Events |
+| Departmental Websites | Web | Department-specific | List | Indefinite | Department-
+specific
+Events /
+Major
+Schoolwide
+Events |
+| Email | Mobile/Web | All SNU students | List | Indefinite | Major
+Schoolwide
+Events /
+Department-
+specific
+Events / All
+Internal
+Academic
+Seminars /
+Academic
+Events |
+| Student Council Calendar | Web | Club Organizers | Calendar | Only during recruitment period | Student- organized Events |
+| Haengsha | Mobile | All registered SNU
+students | List & Calendar | One Year | Student-
+organized
+Events /
+Major
+Schoolwide
+Events /
+Department-
+specific
+Events / All
+Internal
+Academic
+Seminars /
+Academic
+Events |
 
 # Functional Requirements
 
@@ -69,19 +115,19 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Success end | User can access the public calendar page.  |
 | Failure end | Redirect to the first page. |
 | Trigger | User clicks “회원가입하기” on the main page and clicks “개인 유저 가입하기”. |
-| Main success scenario | Scenario:  
-    1. Verify via SNU email  
-        1. The main page shows a form for SNU email.  
-        2. A user writes the SNU email address and clicks a “인증번호 발송” button.  
-            1. The SNU id is automatically set as the user’s id.  
-        3. The “인증번호 6자리” field appears on the same page.  
-        4. The user gets a verification code via his/her SNU email address.  
-        5. The user enters the code into the “인증번호 6자리” field.  
-        6. The user clicks “다음” button.  
-    2. Set password  
-        1. The sign up page shows a form for password and password confirmation.  
-        2. The user fills out the forms and clicks the “다음” button.  
-    3. Enter information  
+| Main success scenario | • Scenario:
+    1. Verify via SNU email
+        1. The main page shows a form for SNU email.
+        2. A user writes the SNU email address and clicks a “인증번호 발송” button.
+            1. The SNU id is automatically set as the user’s id.
+        3. The “인증번호 6자리” field appears on the same page.
+        4. The user gets a verification code via his/her SNU email address.
+        5. The user enters the code into the “인증번호 6자리” field.
+        6. The user clicks “다음” button.
+    2. Set password
+        1. The sign up page shows a form for password and password confirmation.
+        2. The user fills out the forms and clicks the “다음” button.
+    3. Enter information
         1. The sign up page shows a form for nickname, department, class, and a field of interest.
         2. The user fills out the forms and clicks the “다음” button.
     4. Agree on privacy policy
@@ -89,7 +135,7 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
         2. The users checks checkboxes and clicks “동의 후 회원가입” button
     5. Welcome page
         1. The sign up page shows “행샤 가입이 완료되었습니다!”
-        2. The user becomes logged in and is redirected to the public calendar page when he clicks “행샤 둘러보기” button. """ |
+        2. The user becomes logged in and is redirected to the public calendar page when he clicks “행샤 둘러보기” button. |
 | Extensions (error scenarios) | 1. The email does not exist.
 2. The user puts an already existing ID.
 3. The user does not fill all forms in the sign up page.
@@ -127,11 +173,11 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Success end | User can access the public calendar page.  |
 | Failure end | Redirect to the first page. |
 | Trigger | User clicks “회원가입하기” on the main page and clicks “개인 유저 가입하기”. |
-| Main success scenario | """Scenario:
+| Main success scenario | • Scenario:
 1. The main page shows the way to authenticate his/her group.
 2. The user sends an email including the group name, user name and documents to verify his/her group to the admin email.
 3. Admin register the group user account and sends an email to the user.
-4. The user can log in using the account information sent via email. """ |
+4. The user can log in using the account information sent via email. |
 | Extensions (error scenarios) | Redirect to the first page |
 | Variations (alternative scenarios) | - |
 
