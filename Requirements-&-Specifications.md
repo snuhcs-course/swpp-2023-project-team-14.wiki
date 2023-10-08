@@ -916,9 +916,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Success end | The event shows up on the “favorites” page.  |
 | Failure end | The event is not listed on the “favorites” page. |
 | Trigger | The user presses the “즐겨찾기” button. |
-| Main success scenario | 1. The user presses the “즐겨찾기” button for the event.
-2. In the database, the user’s list of favorites is updated and shows up on the favorites page.
- |
+| Main success scenario | 1. The user presses the “즐겨찾기” button for the event.<br/>2. In the database, the user’s list of favorites is updated and shows up on the favorites page. |
 | Extensions (error scenarios) |  |
 | Variations (alternative scenarios) |  |
 
@@ -977,10 +975,8 @@ User click the settings detail. |
         1. User should see the message “로그아웃하시겠습니까”
         2. User Click “로그아웃”
         3. User log out |
-| Extensions (error scenarios) | user cannot move to detailed settings page
-user cannot scroll down the settings  |
-| Variations (alternative scenarios) | 3. User scroll the list horizontally
-  3.1 The list remains same |
+| Extensions (error scenarios) | user cannot move to detailed settings page <br/> user cannot scroll down the settings  |
+| Variations (alternative scenarios) | 3. User scroll the list horizontally<br/>3.1 The list remains same |
 
 ## Story #5-2: Change user preferences
 
@@ -1015,13 +1011,9 @@ user cannot scroll down the settings  |
 user cannot change the settings  |
 | Trigger | User enters Settings page
 User click the setting change button. |
-| Main success scenario | - Scenario:
-    1. Change the “관심사”
-    2. “앱이 추적을 요청하도록 허용” toggle on/off |
-| Extensions (error scenarios) | user cannot change the settings
-user cannot scroll down the settings  |
-| Variations (alternative scenarios) | 3. User scroll the list horizontally
-  3.1 The list remains same |
+| Main success scenario | 1. Change the “관심사”<br/>2. “앱이 추적을 요청하도록 허용” toggle on/off |
+| Extensions (error scenarios) | user cannot change the settings<br/>user cannot scroll down the settings  |
+| Variations (alternative scenarios) | 3. User scroll the list horizontally<br/>3.1 The list remains same |
 
 ## Non-functional Requirements
 
