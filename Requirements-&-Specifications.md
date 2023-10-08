@@ -1017,7 +1017,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 
 `then` i move to detailed settings page
 
-## Use case
+### Use case
 
 | Goal | User wants to change the settings |
 | --- | --- |
@@ -1075,7 +1075,7 @@ user cannot scroll down the settings  |
 
 `then` the option for personal information tracking should be turned on/off, or the “관심사” dropdown should be changed
 
-## Use case
+### Use case
 
 | Goal | User wants to change the account settings |
 | --- | --- |
