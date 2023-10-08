@@ -489,19 +489,9 @@ There is at least one event in event list |
 | Success end | All events are listed in  |
 | Failure end | Event items don’t move / Some events are missing  |
 | Trigger | User enters into List view page |
-| Main success scenario | 1. User enters into list view page
-2. List view page presents event list filtered out accordingly
-3. User scrolls the list
-4. All event items move upward/downward 
-5. Given the user is SNU student, post button is not visible.
-6. Given the user is an event manager, post button visible.
-7.  Given event1 has 300 likes and event2 has 400 likes, event2 has the priority in list view.
-8. event1and event2 have same number of likes, the event that takes place earlier has the priority in list view. |
+| Main success scenario | 1. User enters into list view page<br/>2. List view page presents event list filtered out accordingly<br/>3. User scrolls the list<br/>4. All event items move upward/downward <br/>5. Given the user is SNU student, post button is not visible.<br/>6. Given the user is an event manager, post button visible.<br/>7. Given event1 has 300 likes and event2 has 400 likes, event2 has the priority in list view.<br/>8. event1and event2 have same number of likes, the event that takes place earlier has the priority in list view. |
 | Extensions (error scenarios) | - |
-| Variations (alternative scenarios) | 1. User scroll the list horizontally (Stays the same).
-2. Group users click the post button to post events.
-3. Users click individual events to view in detail.
-4. Users select filters to filter out events. |
+| Variations (alternative scenarios) | 1. User scroll the list horizontally (Stays the same).<br/>2. Group users click the post button to post events.<br/>3. Users click individual events to view in detail.<br/>4. Users select filters to filter out events. |
 
 ## Story **#3-2: Filtering in List View**
 
@@ -533,15 +523,9 @@ There is at least one event in event list |
 | Precondition | Signed in user in list view presses filter button. |
 | Success end | Filter is successfully applied and the user is redirected to list view displaying the events filtered out correctly. |
 | Failure end | Event items are not filtered out accordingly. |
-| Trigger | 1. User presses the “apply” button after choosing the criteria. 
-2. User presses the “cancel” button to return to previous settings.  |
-| Main success scenario | 1. User enters into list view page and presses the filter button
-2. Pop-up appears where user can select the date and the minimum/maximum number of likes/comments/favorites.
-3. User applies/cancels the filter settings.
-4. User is redirected to list view page with the settings applied. |
-| Extensions (error scenarios) | 1. User puts invalid values (other than unsigned integer numbers) to the maximum/minimum field.
-     1.1 When user presses “apply”, it warns the user that only numbers are valid inputs and is not applied.
-     1.2. When user presses “cancel”. User returns to previous list view. |
+| Trigger | 1. User presses the “apply” button after choosing the criteria. <br/>2. User presses the “cancel” button to return to previous settings.  |
+| Main success scenario | 1. User enters into list view page and presses the filter button<br/>2. Pop-up appears where user can select the date and the minimum/maximum number of likes/comments/favorites.<br/>3. User applies/cancels the filter settings.<br/>4. User is redirected to list view page with the settings applied. |
+| Extensions (error scenarios) | 1. User puts invalid values (other than unsigned integer numbers) to the maximum/minimum field.<br/>1.1 When user presses “apply”, it warns the user that only numbers are valid inputs and is not applied.<br/>1.2. When user presses “cancel”. User returns to previous list view. |
 | Variations (alternative scenarios) | - |
 
 ## Story **#3-3: Searching Events in List View**
@@ -573,21 +557,11 @@ There is at least one event in event list |
 | Level | User |
 | Precondition | Signed in user in list view with certain filter settings. |
 | Success end | Events that contain the search word in either their titles or descriptions are shown in list view. |
-| Failure end | 1. Event items that do not contain the search words appear. 
-2. Filters are not applied. |
+| Failure end | 1. Event items that do not contain the search words appear. <br/>2. Filters are not applied. |
 | Trigger | User enters search word in search bar. |
-| Main success scenario | 1. User enters into list view page with certain filter options.
-2. User writes down search words into the search bar.
-3. User is redirected to a list view page that holds events that contains the search word in either their titles or descriptions.
-4. Among the selected events, the event with most like appear at top. |
-| Extensions (error scenarios) | 1. User inputs search word that is too long(≥50) or too short (≤1).
-     1.1 User is warned with a message that user can only search for under 50 letters and over 1 letter.
-2. User types invalid search keywords such as special keys (eg., ! % @ #) and only whitespaces.
-     2.1. User is warned with a message that special keys and strings consisted of only whitespaces are invalid.
-4. User inputs search word that is not contained in any of the events.
-      4.1 User is redirected to a empty list view page with a message “No such Events.” |
-| Variations (alternative scenarios) | 1. User enters more than one word inside with blank space.
-      1.1 Blank spaces are allowed, but we view the search word as whole. |
+| Main success scenario | 1. User enters into list view page with certain filter options.<br/>2. User writes down search words into the search bar.<br/>3. User is redirected to a list view page that holds events that contains the search word in either their titles or descriptions.<br/>4. Among the selected events, the event with most like appear at top. |
+| Extensions (error scenarios) | 1. User inputs search word that is too long(≥50) or too short (≤1).<br/>1.1 User is warned with a message that user can only search for under 50 letters and over 1 letter.<br/>2. User types invalid search keywords such as special keys (eg., ! % @ #) and only whitespaces.<br/>2.1. User is warned with a message that special keys and strings consisted of only whitespaces are invalid.<br/>3. User inputs search word that is not contained in any of the events.<br/>3.1 User is redirected to a empty list view page with a message “No such Events.” |
+| Variations (alternative scenarios) | 1. User enters more than one word inside with blank space.<br/>1.1 Blank spaces are allowed, but we view the search word as whole. |
 
 ## Story **#3-4: Viewing Events in Detail**
 
@@ -620,12 +594,8 @@ There is at least one event in event list |
 | Success end | The user is redirected to a detail view showing the event descriptions, likes, favorites, and comments. |
 | Failure end | Event description is not displayed, comments, likes and favorites are not updated. |
 | Trigger | User clicks the specific event. |
-| Main success scenario | 1. User enters into list view page with certain filter options or search words.
-2. User clicks the event of interest and is redirected to the detail view of the event.
-3. The detail page shows the title, post date, post owner, post general-tag, post tag, content section, TP of events, report button, comment section, like button.
-4. Comment section should include the user’s nickname |
-| Extensions (error scenarios) | 1. Post is erased at the time when the user clicks.
-    1.1 The user is redirected to “Post is Deleted, Try again” page |
+| Main success scenario | 1. User enters into list view page with certain filter options or search words.<br/>2. User clicks the event of interest and is redirected to the detail view of the event.<br/>3. The detail page shows the title, post date, post owner, post general-tag, post tag, content section, TP of events, report button, comment section, like button.<br/>4. Comment section should include the user’s nickname |
+| Extensions (error scenarios) | 1. Post is erased at the time when the user clicks.<br/>1.1 The user is redirected to “Post is Deleted, Try again” page |
 | Variations (alternative scenarios) | 1. User presses like, favorite, report button or leaves/likes/deletes comment. |
 
 ## Story **#3-5: Press Likes, Favorites in Detailed View**
@@ -661,10 +631,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Success end | The number of likes and favorites are updated and are filled with color to notify that the user has already pressed the button. |
 | Failure end | Icon does not change, numbers do not change. |
 | Trigger | User clicks the like/favorites button. |
-| Main success scenario | 1. User clicks the like/favorites button.
-2. Like/favorites button is filled with color to denote that the user has now liked/added to favorites. 
-3. The numbers next to the buttons are updated.
-4. DB is updated so that it keeps track of user’s likes/favorites. |
+| Main success scenario | 1. User clicks the like/favorites button.<br/>2. Like/favorites button is filled with color to denote that the user has now liked/added to favorites. <br/>3. The numbers next to the buttons are updated.<br/>4. DB is updated so that it keeps track of user’s likes/favorites. |
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
 
@@ -699,10 +666,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Success end | The number of likes and favorites are updated and are filled with color to notify that the user has already pressed the button. |
 | Failure end | Icon does not change, numbers do not change. |
 | Trigger | User clicks the like/favorites button. |
-| Main success scenario | 1. User clicks the like/favorites button.
-2. Like/favorites button filled with color is now turned “off” and changes to unfilled state to denote that the user has not liked or added to the favorites.
-3. The numbers next to the buttons are updated.
-4. DB is updated so that it keeps track of user’s likes/favorites. |
+| Main success scenario | 1. User clicks the like/favorites button.<br/>2. Like/favorites button filled with color is now turned “off” and changes to unfilled state to denote that the user has not liked or added to the favorites.<br/>3. The numbers next to the buttons are updated.<br/>4. DB is updated so that it keeps track of user’s likes/favorites. |
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
 
@@ -737,10 +701,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Success end | The comment section is updated with the written comment, displaying the message and the nickname of the user |
 | Failure end | Comment messages do not appear. Nicknames do not appear correctly. Comments are not displayed in chronological order. Number of comments are not updated properly.  |
 | Trigger | User writes comment and hits the post button. |
-| Main success scenario | 1. User writes comment and hits the post button.
-2. Comment is properly stored in DB.
-3. Posted comments are updated and appear in chronological order.
-4. Number of comments are updated and correctly displayed. |
+| Main success scenario | 1. User writes comment and hits the post button.<br/>2. Comment is properly stored in DB.<br/>3. Posted comments are updated and appear in chronological order.<br/>4. Number of comments are updated and correctly displayed. |
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
 
@@ -775,13 +736,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Success end | The report with message is filed to the DB where the manager can judge the legitimacy of the post.  |
 | Failure end | Reports are not properly filed. |
 | Trigger | User hits the report button. |
-| Main success scenario | 1. User hits the report button.
-2. Comment is properly stored in DB.
-3. The pop-up where user can fill out the report message appears.
-4. The user is warned that abusing the report system can lead to limited usage of the application.
-5. User writes fills out the section.
-6. Report is successfully filed to the DB.
-7. User is notified that the report has been filed. |
+| Main success scenario | 1. User hits the report button.<br/>2. Comment is properly stored in DB.<br/>3. The pop-up where user can fill out the report message appears.<br/>4. The user is warned that abusing the report system can lead to limited usage of the application.<br/>5. User writes fills out the section.<br/>6. Report is successfully filed to the DB.<br/>7. User is notified that the report has been filed. |
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
 
@@ -816,18 +771,9 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Success end | The post is successfully stored into the DB. Other users can view the details of the event and can be found in list view.  |
 | Failure end | Events are not properly posted. List views do not show the updated event.  |
 | Trigger | Event manager hits the visible “post” icon from list view.  |
-| Main success scenario | 1. User (event manager) hits the “post” icon from list view.
-2. User is redirected to a post view.
-3. User fills up the essential information (event name, organization, start/end dates, place, hours, descriptions)
-4. When selecting the date, the user can press the date icon and the calendar drop-down appears where the user can select the date.
-5. User can add photos if necessary by clicking the “attach photos”. The user will be able to select photos from its local “gallery”.
-6. User hits the post button and is sent to the DB.
-7. All users can find the event in list view, detail view, and home page.  |
-| Extensions (error scenarios) | 1. User (event manager) does not fill in the designated “essential informations” and hits the post button.
-      1.1 User is warned that it must add the missing information to complete posting the event and does not post the event.
-2. The photo to upload is invalid (not supported file extensions)
-      2.1 User is warned that it must add photos with the following file extensions (png, jpg, jpeg, HEIC, etc.) |
-| Variations (alternative scenarios) |  |
+| Main success scenario | 1. User (event manager) hits the “post” icon from list view.<br/>2. User is redirected to a post view.<br/>3. User fills up the essential information (event name, organization, start/end dates, place, hours, descriptions)<br/>4. When selecting the date, the user can press the date icon and the calendar drop-down appears where the user can select the date.<br/>5. User can add photos if necessary by clicking the “attach photos”. The user will be able to select photos from its local “gallery”.<br/>6. User hits the post button and is sent to the DB.<br/>7. All users can find the event in list view, detail view, and home page.  |
+| Extensions (error scenarios) | 1. User (event manager) does not fill in the designated “essential informations” and hits the post button.<br/>1.1 User is warned that it must add the missing information to complete posting the event and does not post the event.<br/>2. The photo to upload is invalid (not supported file extensions)<br/>2.1 User is warned that it must add photos with the following file extensions (png, jpg, jpeg, HEIC, etc.) |
+| Variations (alternative scenarios) | - |
 
 ## Story #4: Favorites
 
