@@ -6,179 +6,35 @@
 
 # System Architecture
 
-![Screenshot 2023-10-03 at 7.19.35 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-03_at_7.19.35_PM.png)
+![Screenshot 2023-10-08 at 5.44.28 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.44.28_PM.png)
 
-# Model
+# Class Diagrams and Model
 
-The following is a relation schema of our Django models.
+## Frontend Class Diagrams
 
-![Screenshot 2023-10-03 at 7.26.11 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-03_at_7.26.11_PM.png)
+![Screenshot 2023-10-08 at 5.14.32 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.14.32_PM.png)
 
-# View
+![Screenshot 2023-10-08 at 5.14.50 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.14.50_PM.png)
 
-## 1. Sign in/Sign up
+![Screenshot 2023-10-08 at 5.15.29 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.15.29_PM.png)
 
-1. `/signin`
-    - Contains `Signin` component
-    - User can login with entering SNU email and password
-    
-    The props are: None
-    
-2. `/signup`
-    - Contains `Signup` component
-    - User can create a new account for Haengsha app
-    
-    The props are: None
-    
-3. `/reset_password`
-    - A user receives an email which has a link to reset password if the user provides SNU email.
-    - After that, the user can change password (by visiting My Change password Page)
+![Screenshot 2023-10-08 at 5.15.55 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.15.55_PM.png)
 
-## 2. My Page
+![Screenshot 2023-10-08 at 5.16.55 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.16.55_PM.png)
 
-1. `/mypage`
-    - A user can show his/her personal information.
-2. `/mypage/profile`
-    - A user can renew profile image.
-    - A user can modify name or department.
-3. `/mypage/password`
-    - A user can change password.
+![Screenshot 2023-10-08 at 5.17.14 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.17.14_PM.png)
 
-## 3. Home
+## Backend Class Diagrams
 
-1. `/home`
-    - contains `Calendar` `EventItemList` components
-    - User can view the date, list of events
-2. `/home/event`
-    - contains `EventItemList` component
-    - User can view the each event of the list
+![Screenshot 2023-10-08 at 5.34.40 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.34.40_PM.png)
 
-1. `/home/event/{event_id}`
-    - contains `EventItemDetail` component
-    - User can view the detailed information of the event
+![Screenshot 2023-10-08 at 5.18.06 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.18.06_PM.png)
 
-1. `/home/recommend?user_id={user_id}`
-    - contains `RecommendEvent` component
-    - User can view the events that personally recommended by ML feature
+## Data Model
 
-## 4. **Board**
+![Screenshot 2023-10-08 at 5.19.18 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.19.18_PM.png)
 
-1. `/board/list`
-    - Contains `EventList` component
-    - Users can view a list of events on the Haengsha app board, along with filter options.
-    
-    Props:
-    
-    - None
-2. `/board/list/{event_id}`
-    - Contains `EventDetails` component
-    - Users can view the details of a specific event, including the description and a list of comments.
-    
-    Props:
-    
-    - `event_id` (parameter in the URL): Identifies the event being viewed.
-3. `/board/list/search`
-    - Contains `SearchResults` component
-    - Users can view board contents that fit a specific search key.
-    
-    Props:
-    
-    - None
-4. `/board/list/{event_id}/like`
-    - Contains `LikeEvent` component
-    - Users can like a specific event.
-    
-    Props:
-    
-    - `event_id` (parameter in the URL): Identifies the event being liked.
-5. `/board/list/{event_id}/favorite`
-    - Contains `FavoriteEvent` component
-    - Users can mark an event as a favorite.
-    
-    Props:
-    
-    - `event_id` (parameter in the URL): Identifies the event being marked as a favorite.
-6. `/board/list/post`
-    - Contains `CreatePost` component
-    - Users can write a new post or event on the Haengsha app board.
-    
-    Props:
-    
-    - None
-7. `/board/list/{event_id}/report`
-    - Contains `ReportEvent` component
-    - Users can report an event as inappropriate.
-    
-    Props:
-    
-    - `event_id` (parameter in the URL): Identifies the event being reported.
-8. `/board/list/{event_id}/comment`
-    - Contains `CreateComment` component
-    - Users can write a new comment on a specific event.
-    
-    Props:
-    
-    - `event_id` (parameter in the URL): Identifies the event for which the comment is being created.
-9. `/board/list/{comment_id}/report`
-    - Contains `ReportComment` component
-    - Users can report a comment as inappropriate.
-    
-    Props:
-    
-    - `comment_id` (parameter in the URL): Identifies the comment being reported.
-
-## 5. Favorites
-
-1. `/favorites`
-
-- contains `FavoriteEventList` component
-- User can view the list of the events bookmarked by the user
-
-### 6. Settings
-
-1. `/settings`
-
-- contains `SettingList` components
-- User can view the list of settings like `myaccount`, `signout` etc.
-
-2.`/settings/report`
-
-- contains `Report` components
-- User can view the process how to report to administrator
-
-3. `/settings/terms`
-
-- contains `TermsOfUse` component
-- User can view the terms of app usage
-
-4. `/settings/policy`
-
-- contains `PrivacyPolicy` component
-- User can view the privacy policy of the app
-
-`5. /settings/signout`
-
-- contains `SignOut` component
-- User can signout the app
-
-6. `/settings/myaccount`
-
-- contains `AccountSetting` component
-- User can view and change the user infomation
-
-7. `/settings/myaccount/password`
-
-- contains `ChangePassword` component
-- User can change the password
-- Requires authentication with current password
-
-8. `/setting/myaccount/withdrawal`
-
-- contains `WithDraw` component
-- User can withdraw the app
-- Requires verification by typing specific word
-
-## Design Details: Frontend Components
+# Implementation Details: Frontend Components
 
 ### 1. Signin (first page)
 
@@ -377,7 +233,7 @@ States:
 
 - `eventDetails`: Initially null, to store the detailed information of the event.
 - `isLiked`: Initially false, to track whether the current user has liked this event.
-- `isFavorite`: Initially false, to track whether the current user has marked this event as a favorite.
+- `isFavorite`: Initially false, to track whether the current user has marked this event sas a favorite.
 - `comments`: Initially an empty array to store comments associated with the event.
 - `commentInput`: Initially an empty string to store the user's input for adding a new comment.
 - `likesCount`: Initially set to the initial number of likes for the event.
@@ -583,7 +439,7 @@ Algorithms:
     - `onCheckWithdrawTextChanged()` : Set `CheckWithdrawText` as input.
     - `onWithDraw()` : With `POST /setting/{user_id}/account/withdraw`, the user’s information stored in server deleted, and the user is sent to the sign-in screen with initial state.
 
-### Design Details: Backend API
+## Implementation Details: Backend API
 
 | URL | Method | Title |
 | --- | --- | --- |
@@ -634,12 +490,14 @@ During each iteration, we will test the code with the following frameworks. We a
 
 ### 2. Acceptance Testing
 
-Story #2: Sign in
+Please refer to the Requirements and Specifications document to see more details about each story.
 
-Story #4.1: Scroll event list in home page 
+Story #1-3: Sign in
 
-Story #4.6: Use the feature ‘personalized recommendation’
+Story #2-1: Scroll event list in home page 
 
-Story #5-2: Display a filtered set of events in list view
+Story #2-6: Use the feature ‘personalized recommendation’
 
-Story #5-9: Post a new event
+Story #3-2: Display a filtered set of events in list view
+
+Story #3-9: Post a new event
