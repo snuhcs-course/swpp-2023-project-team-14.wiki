@@ -368,13 +368,9 @@ There is at least one event in event list |
 | Success end | Modal appears and contains right information |
 | Failure end | Modal doesn’t appear / contains wrong information |
 | Trigger | User touches an event item |
-| Main success scenario | 1. User enters into Home page
-2. Home page presents event list
-3. User touches an event item
-4. Modal is opened with detail information of the event |
+| Main success scenario | 1. User enters into Home page <br/> 2. Home page presents event list <br/> 3. User touches an event item <br/> 4. Modal is opened with detail information of the event |
 | Extensions (error scenarios) | - |
-| Variations (alternative scenarios) | 3. User touches nudge item
-  3.1. Item is not touchable, nothing happens |
+| Variations (alternative scenarios) | 3. User touches nudge item <br/> 3.1. Item is not touchable, nothing happens |
 
 ## Story #2-3: Change the category between ‘Festival’ and ‘Academic’
 
@@ -407,13 +403,9 @@ There is at least one event in event list |
 | Success end | Event list changes into the selected category |
 | Failure end | Event list dont’s changes into the selected category |
 | Trigger | User touches the category tab |
-| Main success scenario | 1. User enters into Home page
-2. Home page presents event list
-3. User touches the category tab
-4. Event list changes into the selected category |
+| Main success scenario | 1. User enters into Home page <br/> 2. Home page presents event list<br/>3. User touches the category tab<br/>4. Event list changes into the selected category |
 | Extensions (error scenarios) | - |
-| Variations (alternative scenarios) | 3. User touches the present category
-  3.1 The event list stays the same. |
+| Variations (alternative scenarios) | 3. User touches the present category<br/>3.1 The event list stays the same. |
 
 ## Story #2-4 : Change the sorting
 
@@ -446,14 +438,9 @@ There is at least one event in event list |
 | Success end | Event items are re-sorted as user wished |
 | Failure end | Event items are sorted same/worng sorted |
 | Trigger | User touches the drop-down list for sorting |
-| Main success scenario | 1. User enters into Home page
-2. Home page presents event list
-3. User touches the drop-down list
-4. User changes the sorting method
-5. Event list re-sorts the all event items |
+| Main success scenario | 1. User enters into Home page<br/>2. Home page presents event list<br/>3. User touches the drop-down list<br/>4. User changes the sorting method<br/>5. Event list re-sorts the all event items |
 | Extensions (error scenarios) | - |
-| Variations (alternative scenarios) | 4. User touches the present sorting method
-  4.1 Event list stays the same. |
+| Variations (alternative scenarios) | 4. User touches the present sorting method<br/>4.1 Event list stays the same. |
 
 ## Story #2-5 : Change the date
 
@@ -486,16 +473,9 @@ There is at least one event in event list |
 | Success end | Home page shows new day and events |
 | Failure end | Home page shows same/wrong day and events |
 | Trigger | User touches Calendar Icon |
-| Main success scenario | 1. User enters into Home page
-2. Home page presents event list and Calendar
-3. User touches Calendar Icon or date item
-  3.1 Datepicker modal is opened when user touched Calendar Icon
-  3.2 User selects a date on modal
-4. Home page re-present event list and Calendar matching that day |
-| Extensions (error scenarios) | 3.2a. Choosen date is too past or future
-  3.2a.1 Home page re-presents with no error and shows nudge item |
-| Variations (alternative scenarios) | 3. User select today
-  3.1 Home page remains same |
+| Main success scenario | 1. User enters into Home page<br/>2. Home page presents event list and Calendar<br/>3. User touches Calendar Icon or date item<br/>3.1 Datepicker modal is opened when user touched Calendar Icon<br/>3.2 User selects a date on modal<br/>4. Home page re-present event list and Calendar matching that day |
+| Extensions (error scenarios) | 3.2a. Choosen date is too past or future<br/>3.2a.1 Home page re-presents with no error and shows nudge item |
+| Variations (alternative scenarios) | 3. User select today<br/>3.1 Home page remains same |
 
 ## Story #2-6: Use the feature ‘personalized recommendation’
 
@@ -528,10 +508,7 @@ There is at least one event in event list |
 | Success end | Modal appears and contains personalized events |
 | Failure end | Modal doesn’t appears / contains not personalized events |
 | Trigger | User touches a button for personalized recommendation |
-| Main success scenario | 1. User enters into Home page
-2. Home page presents event list
-3. User touches a personalized recommendation button 
-4. Modal is opened with 5 events personalized for the user |
+| Main success scenario | 1. User enters into Home page<br/>2. Home page presents event list<br/>3. User touches a personalized recommendation button<br/>4. Modal is opened with 5 events personalized for the user |
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
 
