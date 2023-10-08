@@ -205,8 +205,7 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Level | User |
 | Precondition | User is at the Account Screen with no modal opened |
 | Success end | user enter the current password correctly and user type another password from last one, and user change the password. |
-| Failure end | user type the current password incorrectly or user type the same password as current one or user didn’t submit appropriate password form,
-user cannot change the password |
+| Failure end | user type the current password incorrectly or user type the same password as current one or user didn’t submit appropriate password form<br/>user cannot change the password |
 | Trigger | User enters Account page and user click the “비밀번호 변경하기” |
 | Main success scenario | 1. Change password<br/>    1.1. The account page shows a form for new password(include confirmation) and current password.<br/>    1.2. A user writes the current password<br/>    1.3. A user writes the new password and confirm the new password and then clicks a “비밀번호 변경” button.<br/>    1.4. The “비밀번호가 변경되었습니다” message appears on the same page. |
 | Extensions (error scenarios) | user cannot change the password.<br/>user cannot scroll down the settings |
