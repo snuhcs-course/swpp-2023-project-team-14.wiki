@@ -994,7 +994,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 
 ## Non-functional Requirements
 
-- Response latency: All recommendations should happen within 3 seconds. This standard was set based on a usability study that ensures that the likelihood of bounce does not increase. (reference: [https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/](https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/))
+- Response latency: All recommendations should happen within 3 seconds. This standard was established based on a usability study that analyzed the correlation between mobile landing page speed and bounce rate probability. (reference: [https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/](https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/))
 - Scalability: at any time, at most 60,000 SNU affiliates are expected to be logged into the service.
 
 ## User Interface Requirements
