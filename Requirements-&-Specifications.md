@@ -332,10 +332,7 @@ User click the “탈퇴하기” |
 | Success end | All event items move as user intended |
 | Failure end | Event items don’t move / Some events are missing  |
 | Trigger | User enters into Home page |
-| Main success scenario | 1. User enters into Home page
-2. Home page presents event list
-3. User scrolls the list
-4. All event items move upward/downward  |
+| Main success scenario | 1. User enters into Home page <br/> 2. Home page presents event list <br/> 3. User scrolls the list <br/> 4. All event items move upward/downward  |
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | 3. User scroll the list horizontally
   3.1 The list remains same |
