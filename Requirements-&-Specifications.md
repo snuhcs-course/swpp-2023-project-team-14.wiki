@@ -1057,10 +1057,10 @@ user cannot scroll down the settings  |
 
 ## User Interface Requirements
 
-![Screenshot 2023-10-03 at 8.19.58 PM.png](Requirements%20&%20Specifications%20c199ebf3702a4155bde1092af5b46182/Screenshot_2023-10-03_at_8.19.58_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/ec24ab8f-76d0-4b28-806a-ef42ec23e29d)
 
-![Screenshot 2023-10-03 at 8.26.10 PM.png](Requirements%20&%20Specifications%20c199ebf3702a4155bde1092af5b46182/Screenshot_2023-10-03_at_8.26.10_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/09468f3b-ab05-42f1-9231-514285aa82e2)
 
-![Screenshot 2023-10-03 at 8.57.55 PM.png](Requirements%20&%20Specifications%20c199ebf3702a4155bde1092af5b46182/Screenshot_2023-10-03_at_8.57.55_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/0b0f3c89-7691-4115-aff4-ba6e52d04149)
 
-![Screenshot 2023-10-03 at 8.55.55 PM.png](Requirements%20&%20Specifications%20c199ebf3702a4155bde1092af5b46182/Screenshot_2023-10-03_at_8.55.55_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/0471706b-ea42-4b1f-b4ee-ec4c214e522a)
