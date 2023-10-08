@@ -69,21 +69,19 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Success end | User can access the public calendar page.  |
 | Failure end | Redirect to the first page. |
 | Trigger | User clicks “회원가입하기” on the main page and clicks “개인 유저 가입하기”. |
-| Main success scenario | Scenario:
-
-    1. Verify via SNU email
-
-        1. The main page shows a form for SNU email.
-        2. A user writes the SNU email address and clicks a “인증번호 발송” button.
-            1. The SNU id is automatically set as the user’s id.
-        3. The “인증번호 6자리” field appears on the same page.
-        4. The user gets a verification code via his/her SNU email address.
-        5. The user enters the code into the “인증번호 6자리” field.
-        6. The user clicks “다음” button.
-    2. Set password
-        1. The sign up page shows a form for password and password confirmation.
-        2. The user fills out the forms and clicks the “다음” button.
-    3. Enter information
+| Main success scenario | Scenario:  
+    1. Verify via SNU email  
+        1. The main page shows a form for SNU email.  
+        2. A user writes the SNU email address and clicks a “인증번호 발송” button.  
+            1. The SNU id is automatically set as the user’s id.  
+        3. The “인증번호 6자리” field appears on the same page.  
+        4. The user gets a verification code via his/her SNU email address.  
+        5. The user enters the code into the “인증번호 6자리” field.  
+        6. The user clicks “다음” button.  
+    2. Set password  
+        1. The sign up page shows a form for password and password confirmation.  
+        2. The user fills out the forms and clicks the “다음” button.  
+    3. Enter information  
         1. The sign up page shows a form for nickname, department, class, and a field of interest.
         2. The user fills out the forms and clicks the “다음” button.
     4. Agree on privacy policy
