@@ -69,7 +69,7 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Success end | User can access the public calendar page.  |
 | Failure end | Redirect to the first page. |
 | Trigger | User clicks “회원가입하기” on the main page and clicks “개인 유저 가입하기”. |
-| Main success scenario | • Scenario:
+| Main success scenario | """ Scenario:
     1. Verify via SNU email
         1. The main page shows a form for SNU email.
         2. A user writes the SNU email address and clicks a “인증번호 발송” button.
@@ -89,7 +89,7 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
         2. The users checks checkboxes and clicks “동의 후 회원가입” button
     5. Welcome page
         1. The sign up page shows “행샤 가입이 완료되었습니다!”
-        2. The user becomes logged in and is redirected to the public calendar page when he clicks “행샤 둘러보기” button. |
+        2. The user becomes logged in and is redirected to the public calendar page when he clicks “행샤 둘러보기” button. """ |
 | Extensions (error scenarios) | 1. The email does not exist.
 2. The user puts an already existing ID.
 3. The user does not fill all forms in the sign up page.
