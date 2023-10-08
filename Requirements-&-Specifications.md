@@ -127,11 +127,11 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Success end | User can access the public calendar page.  |
 | Failure end | Redirect to the first page. |
 | Trigger | User clicks “회원가입하기” on the main page and clicks “개인 유저 가입하기”. |
-| Main success scenario | • Scenario:
+| Main success scenario | """Scenario:
 1. The main page shows the way to authenticate his/her group.
 2. The user sends an email including the group name, user name and documents to verify his/her group to the admin email.
 3. Admin register the group user account and sends an email to the user.
-4. The user can log in using the account information sent via email. |
+4. The user can log in using the account information sent via email. """ |
 | Extensions (error scenarios) | Redirect to the first page |
 | Variations (alternative scenarios) | - |
 
