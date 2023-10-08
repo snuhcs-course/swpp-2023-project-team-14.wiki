@@ -6,33 +6,34 @@
 
 # System Architecture
 
-![Screenshot 2023-10-08 at 5.44.28 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.44.28_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/948058ee-b6d9-4ba3-9b0b-118ebd1754e1)
 
-# Class Diagrams and Model
+
+# Class Diagrams and Data Model
 
 ## Frontend Class Diagrams
 
-![Screenshot 2023-10-08 at 5.14.32 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.14.32_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/5df1c76a-5ad3-4e21-84c4-663a85831aef)
 
-![Screenshot 2023-10-08 at 5.14.50 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.14.50_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/6f7a0707-0381-4c89-b14c-0988d4037153)
 
-![Screenshot 2023-10-08 at 5.15.29 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.15.29_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/5b314bd1-d2f0-4f8b-b66c-99e6d17de5e6)
 
-![Screenshot 2023-10-08 at 5.15.55 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.15.55_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/f6aa23a0-1f82-45b0-8ac4-f191b7092362)
 
-![Screenshot 2023-10-08 at 5.16.55 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.16.55_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/4465c8ee-95e5-44ee-a95a-9abdf47907a5)
 
-![Screenshot 2023-10-08 at 5.17.14 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.17.14_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/c6a49336-c9f3-43f7-8208-200b3af5c135)
 
 ## Backend Class Diagrams
 
-![Screenshot 2023-10-08 at 5.34.40 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.34.40_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/43c879e8-146b-464a-9c3b-74fc7d569114)
 
-![Screenshot 2023-10-08 at 5.18.06 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.18.06_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/e61a8217-93f1-41cf-9547-e3aeed6599e4)
 
 ## Data Model
 
-![Screenshot 2023-10-08 at 5.19.18 PM.png](Design%20Documentation%20d26058fd24c3470191d90c1c612707b6/Screenshot_2023-10-08_at_5.19.18_PM.png)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/b4c6fe1a-a317-4c0f-a5cb-d5ad4fe3c1c8)
 
 # Implementation Details: Frontend Components
 
