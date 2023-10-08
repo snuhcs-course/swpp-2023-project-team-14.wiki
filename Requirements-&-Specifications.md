@@ -69,31 +69,8 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Success end | User can access the public calendar page.  |
 | Failure end | Redirect to the first page. |
 | Trigger | User clicks “회원가입하기” on the main page and clicks “개인 유저 가입하기”. |
-| Main success scenario | • Scenario:
-    1. Verify via SNU email
-        1. The main page shows a form for SNU email.
-        2. A user writes the SNU email address and clicks a “인증번호 발송” button.
-            1. The SNU id is automatically set as the user’s id.
-        3. The “인증번호 6자리” field appears on the same page.
-        4. The user gets a verification code via his/her SNU email address.
-        5. The user enters the code into the “인증번호 6자리” field.
-        6. The user clicks “다음” button.
-    2. Set password
-        1. The sign up page shows a form for password and password confirmation.
-        2. The user fills out the forms and clicks the “다음” button.
-    3. Enter information
-        1. The sign up page shows a form for nickname, department, class, and a field of interest.
-        2. The user fills out the forms and clicks the “다음” button.
-    4. Agree on privacy policy
-        1. The sign up page shows a link to terms of service.
-        2. The users checks checkboxes and clicks “동의 후 회원가입” button
-    5. Welcome page
-        1. The sign up page shows “행샤 가입이 완료되었습니다!”
-        2. The user becomes logged in and is redirected to the public calendar page when he clicks “행샤 둘러보기” button. |
-| Extensions (error scenarios) | 1. The email does not exist.
-2. The user puts an already existing ID.
-3. The user does not fill all forms in the sign up page.
-4. Values in Password and Password confirmation are different. |
+| Main success scenario | 1. Verify via SNU email<br/>    1.1. The main page shows a form for SNU email.    1.2. A user writes the SNU email address and clicks a “인증번호 발송” button.<br/>        1.2.1. The SNU id is automatically set as the user’s id.<br/>    1.3. The “인증번호 6자리” field appears on the same page.<br/>    1.4. The user gets a verification code via his/her SNU email address.<br/>    1.5. The user enters the code into the “인증번호 6자리” field.<br/>    1.6. The user clicks “다음” button.<br/>2. Set password<br/>    2.1. The sign up page shows a form for password and password confirmation.<br/>    2.2. The user fills out the forms and clicks the “다음” button.<br/>3. Enter information<br/>    3.1. The sign up page shows a form for nickname, department, class, and a field of interest.<br/>    3.2. The user fills out the forms and clicks the “다음” button.<br/>4. Agree on privacy policy<br/>    4.1. The sign up page shows a link to terms of service.<br/>    4.2. The users checks checkboxes and clicks “동의 후 회원가입” button<br/>5. Welcome page<br/>    5.1. The sign up page shows “행샤 가입이 완료되었습니다!”<br/>    5.2. The user becomes logged in and is redirected to the public calendar page when he clicks “행샤 둘러보기” button. |
+| Extensions (error scenarios) | 1. The email does not exist.<br/>2. The user puts an already existing ID.<br/>3. The user does not fill all forms in the sign up page.<br/>4. Values in Password and Password confirmation are different. |
 | Variations (alternative scenarios) | - |
 
 ## Story #1-2: Sign up as an group user.
@@ -127,11 +104,7 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Success end | User can access the public calendar page.  |
 | Failure end | Redirect to the first page. |
 | Trigger | User clicks “회원가입하기” on the main page and clicks “개인 유저 가입하기”. |
-| Main success scenario | • Scenario:
-1. The main page shows the way to authenticate his/her group.
-2. The user sends an email including the group name, user name and documents to verify his/her group to the admin email.
-3. Admin register the group user account and sends an email to the user.
-4. The user can log in using the account information sent via email. |
+| Main success scenario | 1. The main page shows the way to authenticate his/her group.<br/>2. The user sends an email including the group name, user name and documents to verify his/her group to the admin email.<br/>3. Admin register the group user account and sends an email to the user.<br/>4. The user can log in using the account information sent via email. |
 | Extensions (error scenarios) | Redirect to the first page |
 | Variations (alternative scenarios) | - |
 
@@ -166,12 +139,8 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Success end | The user becomes logged in and is redirected to the public calendar page. |
 | Failure end | Redirect to the first page |
 | Trigger | User enters id/pw and clicks “로그인하기” button.  |
-| Main success scenario | • Scenario:
-    1. The main page shows a form for ID(SNU email) and password.
-    2. The user fills out ID and password and clicks the “로그인 하기” button.
-    3. The user becomes logged in and is redirected to the public calendar page. |
-| Extensions (error scenarios) | 1. There is no user matching the provided ID and password.
-2. The user does not fill ID or password. |
+| Main success scenario | 1. The main page shows a form for ID(SNU email) and password.<br/>2. The user fills out ID and password and clicks the “로그인 하기” button.<br/>3. The user becomes logged in and is redirected to the public calendar page. |
+| Extensions (error scenarios) | 1. There is no user matching the provided ID and password.<br/>2. The user does not fill ID or password. |
 | Variations (alternative scenarios) | - |
 
 ## Story #1-4: Reset password when forgotten
@@ -209,20 +178,8 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Success end | The user is redirected to the first page with new password |
 | Failure end | The user is redirected to the first page without new password |
 | Trigger | User clicks “비밀번호 찾기” link on the main page |
-| Main success scenario | • Scenario:
-    1. The reset password page shows a form for SNU email.
-    2. Verify via SNU email
-        1. A user writes the SNU email address and clicks a “인증번호 발송” button.
-        2. The “인증번호 6자리” field appears on the same page.
-        3. The user gets verification code via his/her SNU email address.
-        4. The user enters the code into the “인증번호 6자리” field.
-        5. The user clicks “다음” button.
-    3. Reset password
-        1. The sign up page shows a form for password and password confirmation.
-        2. The user fills out the forms and clicks the “변경 완료하기” button.
-    4. The user is redirected to the main page |
-| Extensions (error scenarios) | 1. There is no user matching the provided email.
-2. The user does not fill email. |
+| Main success scenario | 1. The reset password page shows a form for SNU email.<br/>2. Verify via SNU email<br/>    2.1. A user writes the SNU email address and clicks a “인증번호 발송” button.<br/>    2.2. The “인증번호 6자리” field appears on the same page.<br/>    2.3. The user gets verification code via his/her SNU email address.<br/>    2.4. The user enters the code into the “인증번호 6자리” field.<br/>    2.5. The user clicks “다음” button.<br/>3. Reset password<br/>    3.1. The sign up page shows a form for password and password confirmation.<br/>    3.2. The user fills out the forms and clicks the “변경 완료하기” button.<br/>4. The user is redirected to the main page |
+| Extensions (error scenarios) | 1. There is no user matching the provided email.<br/>2. The user does not fill email. |
 | Variations (alternative scenarios) | - |
 
 ## Story #1-5: Change the password
@@ -250,17 +207,10 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Success end | user enter the current password correctly and user type another password from last one, and user change the password. |
 | Failure end | user type the current password incorrectly or user type the same password as current one or user didn’t submit appropriate password form,
 user cannot change the password |
-| Trigger | User enters Account page 
-User click the “비밀번호 변경하기” |
-| Main success scenario | 1. Change password
-    1. The account page shows a form for new password(include confirmation) and current password.
-    2. A user writes the current password
-    3. A user writes the new password and confirm the new password and then clicks a “비밀번호 변경” button.
-    4. The “비밀번호가 변경되었습니다” message appears on the same page. |
-| Extensions (error scenarios) | user cannot change the password.
-user cannot scroll down the settings |
-| Variations (alternative scenarios) | 3. User scroll the list horizontally
-  3.1 The list remains same |
+| Trigger | User enters Account page and user click the “비밀번호 변경하기” |
+| Main success scenario | 1. Change password<br/>    1.1. The account page shows a form for new password(include confirmation) and current password.<br/>    1.2. A user writes the current password<br/>    1.3. A user writes the new password and confirm the new password and then clicks a “비밀번호 변경” button.<br/>    1.4. The “비밀번호가 변경되었습니다” message appears on the same page. |
+| Extensions (error scenarios) | user cannot change the password.<br/>user cannot scroll down the settings |
+| Variations (alternative scenarios) | 3. User scroll the list horizontally<br/>    3.1 The list remains same |
 
 ## Story #1-6: Account Deactivation
 
@@ -288,16 +238,10 @@ user cannot scroll down the settings |
 | Precondition | User is at the Account Screen with no modal opened |
 | Success end | user account deactivate |
 | Failure end | user account is not deactivate |
-| Trigger | User enters Account page 
-User click the “탈퇴하기” |
-| Main success scenario | 1. Click “탈퇴하기”
-
-    1. user see the warning message about deactivation
-    2. user check the checkbox “동의합니다”
-    3. deactivation success. |
+| Trigger | User enters Account page <br/>User click the “탈퇴하기” |
+| Main success scenario | 1. Click “탈퇴하기”<br/>    1.1. user see the warning message about deactivation<br/>    1.2. user check the checkbox “동의합니다”<br/>    1.3. deactivation success. |
 | Extensions (error scenarios) | user check the “동의합니다” , but deactivation failure. |
-| Variations (alternative scenarios) | 3. User scroll the list horizontally
-  3.1 The list remains same |
+| Variations (alternative scenarios) | 3. User scroll the list horizontally<br/>3.1 The list remains same |
 
 ## Story #2: Home Page
 
