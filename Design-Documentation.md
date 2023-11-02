@@ -2,11 +2,11 @@
 **Rev. 2023/10/08 17:25 ver 1.0 (By Sungmin Lee)**   
 Initial Creation.  
 
-**Rev. 2023/10/26 20:00 ver 1.1 (By Sungmin Lee)**   
+**Rev. 2023/10/26 20:00 ver 1.1 (By Ahn yuri)**   
 Update Class Diagram & Data Model.  
 Remove comment and report feature.  
 
-**Rev. 2023/11/02 17:00 ver 1.2 (By Donghyun Yun)**   
+**Rev. 2023/11/02 17:00 ver 1.2 (By Donghyun Yun)** (expected) 
 Update System Architecture.  
 Removed redundant data model specification.  
 Update API & external library usage details.  
