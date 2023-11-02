@@ -6,7 +6,7 @@ Initial Creation.
 Update Class Diagram & Data Model.  
 Remove comment and report feature.  
 
-**Rev. 2023/11/02 17:00 ver 1.2 (By Donghyun Yun)** (expected).  
+**Rev. 2023/11/ ver 1.2 (By Donghyun Yun)** (expected).  
 Update System Architecture.  
 Removed redundant data model specification.  
 Update API & external library usage details.  
