@@ -1,8 +1,8 @@
 # Design Documentation
-**Rev. 2023/10/08 17:25 ver 1.0 (By Sungmin Lee)**   
+**Rev. 2023/10/08 17:25 ver 1.0 (By Songmin Lee)**   
 Initial Creation.  
 
-**Rev. 2023/10/26 20:00 ver 1.1 (By Ahn yuri)**   
+**Rev. 2023/10/26 20:00 ver 1.1 (By Yuri An)**   
 Update Class Diagram & Data Model.  
 Remove comment and report feature.  
 
