@@ -2,11 +2,9 @@
 **Rev. 2023/10/08 17:25 ver 1.0 (By Songmin Lee)**   
 Initial Creation.  
 
-**Rev. 2023/10/26 20:00 ver 1.1 (By Yuri An)**   
-Update Class Diagram & Data Model.  
-Remove comment and report feature.  
-
-**Rev. 2023/11/ ver 1.2 (By Donghyun Yun)** (expected).  
+**Rev. 2023/11/05 ver 1.1 (By Donghyun Yun)**.      
+Update Data Model.  
+Remove comment and report feature.
 Update System Architecture.  
 Removed redundant data model specification.  
 Update API & external library usage details.  
@@ -46,7 +44,8 @@ Update API & external library usage details.
 
 ## Data Model
 
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/b4c6fe1a-a317-4c0f-a5cb-d5ad4fe3c1c8)
+<img width="1162" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/121419152/710b179a-1a17-4d6a-afd8-38a36f62bb33">
+
 
 # Implementation Details: Frontend Components
 
@@ -173,10 +172,10 @@ Update API & external library usage details.
     - `eventDetails`: Initially an empty object to store detailed information about the event.
 - Details:
     - Displays detailed information about a single event, including its description and a list of comments.
-    - Provides options for users to like the event, mark it as a favorite, write a new comment, and report the event.
+    - Provides options for users to like the event, mark it as a favorite.
 - Algorithms:
     - `onInit(eventId)`: Fetches detailed information about the specified event from the `/board/list/{event_id}` endpoint using the GET method and stores it in the `eventDetails` state.
-    - Includes functions for handling user interactions such as liking the event, marking it as a favorite, writing a new comment, and reporting the event.
+    - Includes functions for handling user interactions such as liking the event, marking it as a favorite, and reporting the event.
 
 ### 7**. RecommendEvent**
 
@@ -201,8 +200,6 @@ Update API & external library usage details.
     - `endDate`: Initially empty to represent the end date filter.
     - `minLikes`: Initially empty to represent the minimum likes filter.
     - `maxLikes`: Initially empty to represent the maximum likes filter.
-    - `minComments`: Initially empty to represent the minimum comments filter.
-    - `maxComments`: Initially empty to represent the maximum comments filter.
     - `minFavorites`: Initially empty to represent the minimum favorites filter.
     - `maxFavorites`: Initially empty to represent the maximum favorites filter.
     - `searchQuery`: Initially an empty string to store the search query and search keywords.
@@ -248,10 +245,7 @@ States:
 - `eventDetails`: Initially null, to store the detailed information of the event.
 - `isLiked`: Initially false, to track whether the current user has liked this event.
 - `isFavorite`: Initially false, to track whether the current user has marked this event sas a favorite.
-- `comments`: Initially an empty array to store comments associated with the event.
-- `commentInput`: Initially an empty string to store the user's input for adding a new comment.
 - `likesCount`: Initially set to the initial number of likes for the event.
-- `commentsCount`: Initially set to the initial number of comments for the event.
 - `favoritesCount`: Initially set to the initial number of favorites for the event.
 - `reportReason`: Initially an empty string to store the user's reason for reporting.
 - `isGroupUser`: Initially false, to determine whether the user is a group user.
@@ -261,10 +255,7 @@ Details:
 
 - Displays detailed information about a specific event.
 - Provides options to like and favorite the event.
-- Displays comments associated with the event and allows users to add comments.
-- Users can report the event or individual comments, with the ability to provide a reason for reporting.
-- Group users have the ability to delete the event and all associated comments.
-
+- Group users have the ability to delete the event.
 Algorithms:
 
 - `onInit()`:
@@ -282,18 +273,6 @@ Algorithms:
     - Toggles the user's favorite status for the event.
     - Sends a POST request to `/board/list/{event_id}/favorite` or `/board/list/{event_id}/unfavorite` based on the current `isFavorite` state.
     - Updates the `isFavorite` state.
-- `onCommentInputChange(input)`:
-    - Updates the `commentInput` state with the user's comment input.
-- `onCommentSubmit()`:
-    - Sends a POST request to `/board/list/{event_id}/comment` to add the user's comment to the event.
-    - Refreshes the comments list with the updated comments and increments the `commentsCount` state.
-- `onCommentReport(commentId)`:
-    - Sends a POST request to `/board/list/{event_id}/{comment_id}/report` to report a specific comment.
-    - Updates the UI to reflect the reported comment.
-- `onEventReport()`:
-    - Prompts the user to provide a reason for reporting the event.
-    - Sends a POST request to `/board/list/{event_id}/report` to report the event along with the provided reason.
-    - Displays a confirmation message to the user and warns about the misuse of the report system.
 - `onReasonInputChange(input)`:
     - Updates the `reportReason` state with the user's reason input for reporting.
 - `onDeleteConfirmation()`:
@@ -366,35 +345,22 @@ Algorithms:
 - Algorithms:
     - Includes functions for handling user interactions such as changing account settings, updating passwords, and signing out.
 
-### 13**. Report**
 
-- Props:
-    - `reportType`: Indicates whether the report is for an event or a comment.
-    - `entityId`: The ID of the event or comment being reported.
-- States:
-    - `reportDetails`: Initially an empty object to store details about the entity being reported.
-- Details:
-    - Displays a form for users to submit a report for an event or comment.
-    - Collects information such as the reason for the report and any additional comments.
-- Algorithms:
-    - `onInit(reportType, entityId)`: Fetches details about the entity being reported from the appropriate endpoint (e.g., `/board/list/{event_id}/report`, `/board/list/{comment_id}/report`) using the GET method and stores them in the `reportDetails` state.
-    - Includes functions for submitting the report form.
-
-### 14**. TermsOfUse**
+### 13**. TermsOfUse**
 
 - Props:
     - None required initially.
 - Details:
     - Displays the terms of use for the application.
 
-### 15. PrivacyPolicy
+### 14. PrivacyPolicy
 
 - Props:
     - None required initially.
 - Details:
     - Displays the privacy policy for the application.
 
-### 16. AccountSetting
+### 15. AccountSetting
 
 - Props:
     - **`userInfo`** : The json data of the user that is used to display the `userNickname`, `userInterest`,  `userEmail`, `historyCollectPermission`
@@ -411,7 +377,7 @@ Algorithms:
     - **`onInit(userId)`**: Fetches detailed information about the specified user from the **`/user/account/{user_id}`** endpoint using the GET method and stores it in the `userInfo`.
     - Includes functions for handling user interactions such as updating account information.
 
-### 17. ChangePassword
+### 16. ChangePassword
 
 - Props:
     - None required initially.
@@ -429,7 +395,7 @@ Algorithms:
     - `onCheckNewPassword()` : Compare `NewPassword` to `NewPasswordCheck` and return true if same, else false.
     - `onSummit()` : By `POST /setting/{user_id}/account/change_password`, `CurrentPassword` and `NewPassword` are sent to server. If `CurrentPassword` is correct, the password will be changed into `NewPassword` with toast, else error toast appears on the screen.
 
-### 18. SignOut
+### 17. SignOut
 
 - Props:
     - None required initially.
@@ -441,7 +407,7 @@ Algorithms:
     - `onSignOut()` : With `POST /setting/{user_id}/signout`, the user’s log-in state is reversed and the user is sent to the sign-in screen with initial state.
     - `onCancle()` : Close the modal and nothing happens.
 
-### 19. WithDraw
+### 18. WithDraw
 
 - Props:
     - None required initially.
@@ -483,9 +449,6 @@ Algorithms:
 | /board/list/{event_id}/like | Post,Delete | 게시물 좋아요 |
 | /board/list/{event_id}/favorite | Post,Delete | 게시물 즐겨찾기 |
 | /board/list/post | Post | 게시물 등록 |
-| /board/list/{event_id}/report | Post | 게시물 신고 |
-| /board/list/{event_id}/comment | Post | 게시물 댓글 작성 |
-| /board/list/{event_id}/{comment_id}/report | Post | 댓글 신고 |
 | 설정 화면 |  |  |
 | /setting/{user_id}/signout | Post | 로그아웃 |
 | /setting/{user_id}/account | Get,Post | 유저 계정 정보 수정 (관심사 & 트래킹) |
