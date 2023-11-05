@@ -17,7 +17,7 @@ Update API & external library usage details.
 
 # System Architecture
 
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/948058ee-b6d9-4ba3-9b0b-118ebd1754e1)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/121419152/98028d6c-e619-40a9-929f-ac89eacd185b)
 
 
 # Class Diagrams and Data Model
