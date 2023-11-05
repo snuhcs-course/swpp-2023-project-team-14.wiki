@@ -1,4 +1,15 @@
-# Requirements & Specifications
+# Requirements & Specifications.  
+**Rev. 2023/10/08 17:25 ver 1.0 (By Songmin Lee)**.  
+Initial Creation.  
+**Rev. 2023/11/05 20:48 ver 1.1(By Donghyun Yun)**.  
+delete the User Story: Change the sorting.  
+delete the User Story: Post Comments.  
+delete the User Story: Report Event.  
+change User Interface Requirements.  
+
+
+
+
 
 # Members
 
@@ -350,42 +361,8 @@ There is at least one event in event list |
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | 3. User touches the present category<br/>3.1 The event list stays the same. |
 
-## Story #2-4 : Change the sorting
 
-### User story
-
-`As a` user
-
-`I can` touch the drop-down list for sorting
-
-`so that` I can see the rearranged event list
-
-### User Acceptance Criteria
-
-`Scenario` All event items should be sorted as I intended
-
-`Given` that I am at the Home screen and there is no modal on the screen,
-
-`when` I touch the drop-down list and change the sorting,
-
-`then` I should see the event list presenting the event items re-sorted as I intendeds
-
-### Use case
-
-| Goal | User wishes to sort the events in other way |
-| --- | --- |
-| Primary actor | All user |
-| Scope | Home page |
-| Level | User |
-| Precondition | User is at the Home Screen with no modal opened |
-| Success end | Event items are re-sorted as user wished |
-| Failure end | Event items are sorted same/worng sorted |
-| Trigger | User touches the drop-down list for sorting |
-| Main success scenario | 1. User enters into Home page<br/>2. Home page presents event list<br/>3. User touches the drop-down list<br/>4. User changes the sorting method<br/>5. Event list re-sorts the all event items |
-| Extensions (error scenarios) | - |
-| Variations (alternative scenarios) | 4. User touches the present sorting method<br/>4.1 Event list stays the same. |
-
-## Story #2-5 : Change the date
+## Story #2-4 : Change the date
 
 ### User story
 
@@ -669,77 +646,9 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
 
-## Story **#3-7: Post Comments**
 
-### User story
 
-`As a` student interested in “snu autumn festival” and willing to express new ideas to the committee,
-
-`I can`  write comments,
-
-`so that` I can share my opinion.
-
-### User Acceptance Criteria
-
-`Scenario` User adds comments in the comment section and posts.
-
-`Given` that the user is at detail view page,
-
-`when` the user writes a message and hits the post button,
-
-`then` the comment section is updated with the written comment, displaying the message and the nickname of the user. Number of comments are updated.
-
-### Use case
-
-| Goal | User wants to express its opinion by adding a comment.  |
-| --- | --- |
-| Primary actor | All user (SNU students + Event managers) |
-| Scope | Detail View |
-| Level | User |
-| Precondition | Signed in user in detail view. |
-| Success end | The comment section is updated with the written comment, displaying the message and the nickname of the user |
-| Failure end | Comment messages do not appear. Nicknames do not appear correctly. Comments are not displayed in chronological order. Number of comments are not updated properly.  |
-| Trigger | User writes comment and hits the post button. |
-| Main success scenario | 1. User writes comment and hits the post button.<br/>2. Comment is properly stored in DB.<br/>3. Posted comments are updated and appear in chronological order.<br/>4. Number of comments are updated and correctly displayed. |
-| Extensions (error scenarios) | - |
-| Variations (alternative scenarios) | - |
-
-## Story **#3-8: Report Event**
-
-### User story
-
-`As a` student who finds an event irrelevant of the SNU community,
-
-`I can`  report the event,
-
-`so that` I can make the posted event be erased.
-
-### User Acceptance Criteria
-
-`Scenario` User reports the posted event with message.
-
-`Given` that the user is at detail view page,
-
-`when` the user hits the report button,
-
-`then` the pop-up for report message appears where user can submit the report case being warned that abusive reports can lead to restrictions. When user hits the post button, report is filed. 
-
-### Use case
-
-| Goal | User wants report the event posted. |
-| --- | --- |
-| Primary actor | All user (SNU students + Event managers) |
-| Scope | Detail View |
-| Level | User |
-| Precondition | Signed in user in detail view. |
-| Success end | The report with message is filed to the DB where the manager can judge the legitimacy of the post.  |
-| Failure end | Reports are not properly filed. |
-| Trigger | User hits the report button. |
-| Main success scenario | 1. User hits the report button.<br/>2. Comment is properly stored in DB.<br/>3. The pop-up where user can fill out the report message appears.<br/>4. The user is warned that abusing the report system can lead to limited usage of the application.<br/>5. User writes fills out the section.<br/>6. Report is successfully filed to the DB.<br/>7. User is notified that the report has been filed. |
-| Extensions (error scenarios) | - |
-| Variations (alternative scenarios) | - |
-
-## Story **#3-9: Post New Event**
+## Story **#3-7: Post New Event**
 
 ### User story
 
@@ -888,7 +797,8 @@ The scenario for pressing the like button on an event is similar, but instead of
 
 ## User Interface Requirements
 
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/ec24ab8f-76d0-4b28-806a-ef42ec23e29d)
+<img width="637" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/121419152/56bd70d7-2ca5-42b8-85a6-b0278dbbf5cb">
+
 
 ![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/09468f3b-ab05-42f1-9231-514285aa82e2)
 
