@@ -11,6 +11,8 @@ Update API & external library usage details.
 
 **Rev. 2023/11/09 ver 1.2 (By Jun-Young Lee)**.      
 Edit five key user stories.
+Fully remove comments in frontend components. 
+Delete settings feature.  
 
 # Members
 
@@ -172,7 +174,7 @@ Edit five key user stories.
 - States:
     - `eventDetails`: Initially an empty object to store detailed information about the event.
 - Details:
-    - Displays detailed information about a single event, including its description and a list of comments.
+    - Displays detailed information about a single event, including its description and photo.
     - Provides options for users to like the event, mark it as a favorite.
 - Algorithms:
     - `onInit(eventId)`: Fetches detailed information about the specified event from the `/board/list/{event_id}` endpoint using the GET method and stores it in the `eventDetails` state.
@@ -190,7 +192,7 @@ Edit five key user stories.
     - If the user is a group user, a "Post Event" button is visible to allow group users to create events and be redirected to the Event Posting Page.
 - Algorithms:
     - `onInit(userId)`: Fetches a list of recommended events for the specified user from the `/board/recommend/{user_id}` endpoint using the GET method and stores them in the `recommendedEvents` state.
-    - Includes functions for handling user interactions such as liking an event, marking it as a favorite, writing a new comment, and reporting the event.
+    - Includes functions for handling user interactions such as liking an event, marking it as a favorite and reporting the event.
 
 ### 8. EventList
 
@@ -209,14 +211,14 @@ Edit five key user stories.
 - Details:
     - Displays a list of events with event details.
     - Provides a search bar to enter search queries and keywords.
-    - Allows users to apply filters based on date, likes, comments, favorites, and search keywords.
+    - Allows users to apply filters based on date, likes, favorites, and search keywords.
     - Users can scroll down to see more events.
     - If the user is a group user, a "Post Event" button is visible to allow group users to create events and be redirected to the Event Posting Page.
     - Clicking on an event will trigger the `onEventClick()` function to set the `selectedEventId`, and the user will be redirected to the Event Detail Page.
 - Algorithms:
     - `onInit()`: Initially, fetches a list of events from the `/board/list` endpoint using the GET method and stores them in the `events` state.
     - `onStartDateFilterChange()` and `onEndDateFilterChange()`: Update the `startDate` and `endDate` states based on the selected start and end dates in the filter.
-    - `onLikesFilterChange()`, `onCommentsFilterChange()`, `onFavoritesFilterChange()`: Update the corresponding filter states (e.g., `minLikes`, `maxLikes`) based on user input.
+    - `onLikesFilterChange()`,`onFavoritesFilterChange()`: Update the corresponding filter states (e.g., `minLikes`, `maxLikes`) based on user input.
     - `onSearchInputChange()`:
         - Updates the `searchQuery` state based on user input in the search bar. Validates search queries according to the provided JSON format.
         - After updating the `searchQuery`, automatically trigger the `filterEvents()` function to perform a POST request to the `/board/list/search` API endpoint with the updated search query and filter criteria.
@@ -225,7 +227,7 @@ Edit five key user stories.
         - Update the `searchQuery` state with the provided keyword.
         - Automatically trigger the `filterEvents()` function to perform a POST request to the `/board/list/search` API endpoint with the updated search query and filter criteria.
     - `filterEvents()`:
-        - Uses the POST method to call the `/board/list/search` endpoint with the request body containing all filter criteria (date, likes, comments, favorites) and the combined `searchQuery` (search keywords + user-entered search query).
+        - Uses the POST method to call the `/board/list/search` endpoint with the request body containing all filter criteria (date, likes,  favorites) and the combined `searchQuery` (search keywords + user-entered search query).
         - Handle cases where there are no matching events and redirect to an empty list view page with a "No such Events" message.
     - `onEventClick(eventId)`:
         - Triggered when a user clicks on an event.
@@ -263,8 +265,7 @@ Algorithms:
     - Fetches event details from the `/board/list/{event_id}` API endpoint using the GET method, where `{event_id}` is the value of the `eventId` prop.
     - Populates the `eventDetails` state with the fetched data.
     - Checks whether the current user has liked and favorited the event and updates the `isLiked` and `isFavorite` states accordingly.
-    - Fetches comments associated with the event and populates the `comments` state.
-    - Sets the `likesCount`, `commentsCount`, and `favoritesCount` states with the initial values from the fetched event data.
+    - Sets the `likesCount`, and `favoritesCount` states with the initial values from the fetched event data.
     - Checks the user's role (student or group) and updates the `isGroupUser` state accordingly.
 - `onLikeToggle()`:
     - Toggles the user's like status for the event.
@@ -279,7 +280,7 @@ Algorithms:
 - `onDeleteConfirmation()`:
     - Toggles the `deleteConfirmation` state to confirm the intent to delete the event.
 - `onDeleteEvent()`:
-    - Sends a DELETE request to API endpoint, e.g., `/board/list/{event_id}/delete`, to delete the event and all associated comments.
+    - Sends a DELETE request to API endpoint, e.g., `/board/list/{event_id}/delete`, to delete the event and all associated fields.
     - Updates the UI to reflect the deletion and provides a confirmation message.
 
 ### 10. EventPosting
@@ -335,50 +336,23 @@ Algorithms:
     - If the user is a group user, a "Post Event" button is visible to allow group users to create events and be redirected to the Event Posting Page.
 - Algorithms:
     - **`onInit(userId)`**: Fetches a list of favorite events for the specified user from the **`/board/favorite/{user_id}`** endpoint using the GET method and stores them in the **`favoriteEvents`** state.
-    - Includes functions for handling user interactions such as liking an event, marking it as a favorite, writing a new comment, and reporting the event.
+    - Includes functions for handling user interactions such as liking an event, marking it as a favorite and reporting the event.
 
-### 12. **SettingList**
-
-- Props**:**
-    - None required initially.
-- Details**:**
-    - Displays a list of settings such as  `myaccount`, `change_password`, `signout` etc.
-- Algorithms:
-    - Includes functions for handling user interactions such as changing account settings, updating passwords, and signing out.
-
-
-### 13**. TermsOfUse**
+### 12**. TermsOfUse**
 
 - Props:
     - None required initially.
 - Details:
     - Displays the terms of use for the application.
 
-### 14. PrivacyPolicy
+### 13. PrivacyPolicy
 
 - Props:
     - None required initially.
 - Details:
     - Displays the privacy policy for the application.
 
-### 15. AccountSetting
-
-- Props:
-    - **`userInfo`** : The json data of the user that is used to display the `userNickname`, `userInterest`,  `userEmail`, `historyCollectPermission`
-- States:
-    - `userNickname` : Nickname of the user
-    - `userInterest` : Field that is interesting to  the user
-    - `userEmail` : Email of the user
-    - `historyCollectPermission` : User’s permission on the collecting the user’s app history.
-    - All of the above state are initially set on the SignIn process.
-- Details:
-    - Displays detailed information about the user, including username, email, and other relevant details.
-    - Allows users to update their account information, especillay `userInterest` and `historyCollectPermission`.
-- Algorithms:
-    - **`onInit(userId)`**: Fetches detailed information about the specified user from the **`/user/account/{user_id}`** endpoint using the GET method and stores it in the `userInfo`.
-    - Includes functions for handling user interactions such as updating account information.
-
-### 16. ChangePassword
+### 14. ChangePassword
 
 - Props:
     - None required initially.
@@ -396,7 +370,7 @@ Algorithms:
     - `onCheckNewPassword()` : Compare `NewPassword` to `NewPasswordCheck` and return true if same, else false.
     - `onSummit()` : By `POST /setting/{user_id}/account/change_password`, `CurrentPassword` and `NewPassword` are sent to server. If `CurrentPassword` is correct, the password will be changed into `NewPassword` with toast, else error toast appears on the screen.
 
-### 17. SignOut
+### 15. SignOut
 
 - Props:
     - None required initially.
@@ -406,9 +380,9 @@ Algorithms:
     - SignOut modal appears when the user click the log-out button, and the modal shows two options; Yes & No. If user clicks yes, the user is logged out and sent to the sign-in screen. Else, the modal is closed and nothing happens.
 - Algorithms:
     - `onSignOut()` : With `POST /setting/{user_id}/signout`, the user’s log-in state is reversed and the user is sent to the sign-in screen with initial state.
-    - `onCancle()` : Close the modal and nothing happens.
+    - `onCancel()` : Close the modal and nothing happens.
 
-### 18. WithDraw
+### 16. WithDraw
 
 - Props:
     - None required initially.
@@ -452,9 +426,7 @@ Algorithms:
 | /board/list/post | Post | 게시물 등록 |
 | 설정 화면 |  |  |
 | /setting/{user_id}/signout | Post | 로그아웃 |
-| /setting/{user_id}/account | Get,Post | 유저 계정 정보 수정 (관심사 & 트래킹) |
-| /setting/{user_id}/account/change_password | Post | 비밀번호 변경 |
-| /setting/{user_id}/account/withdraw | Delete | 회원탈퇴 |
+
 
 ## Testing Plan
 
