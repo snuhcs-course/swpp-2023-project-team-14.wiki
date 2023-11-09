@@ -9,7 +9,8 @@ Update System Architecture.
 Removed redundant data model specification.  
 Update API & external library usage details.  
 
-
+**Rev. 2023/11/09 ver 1.2 (By Jun-Young Lee)**.      
+Edit five key user stories.
 
 # Members
 
@@ -469,12 +470,12 @@ During each iteration, we will test the code with the following frameworks. We a
 
 Please refer to the Requirements and Specifications document to see more details about each story.
 
-Story #1-3: Sign in
-
-Story #2-1: Scroll event list in home page 
+Story #1-1: Sign up as an individual user.
 
 Story #2-6: Use the feature ‘personalized recommendation’
 
 Story #3-2: Display a filtered set of events in list view
+
+Story #3-4: Viewing events in detail
 
 Story #3-9: Post a new event
