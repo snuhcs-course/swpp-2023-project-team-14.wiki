@@ -11,7 +11,9 @@ Update API & external library usage details.
 
 **Rev. 2023/11/09 ver 1.2 (By Jun-Young Lee)**.      
 Edit five key user stories.
+
 Fully remove comments in frontend components. 
+
 Delete settings feature.  
 
 # Members
