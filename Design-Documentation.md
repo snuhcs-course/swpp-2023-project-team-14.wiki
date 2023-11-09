@@ -9,7 +9,7 @@ Update System Architecture.
 Removed redundant data model specification.  
 Update API & external library usage details.  
 
-**Rev. 2023/11/09 ver 1.2 (By Jun-Young Lee)**.      
+**Rev. 2023/11/09 18:21 ver 1.2 (By Jun-Young Lee)**.      
 Edit five key user stories.    
 Fully remove comments in frontend components.  
 Delete settings feature.   
