@@ -47,15 +47,15 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 
 ### User story
 
-`As a`  individual non-member, 
+`As a`  individual non-member SNU student eager to check out the ongoing events, 
 
-`I can` enter my information and create a new account 
+`I can` enter my basic information and preferences and create a new account 
 
-`so that` I can register as a individual user.
+`so that` I can register and receive information of diverse events held at SNU.
 
 ### User Acceptance Criteria
 
-`Scenario` User clicks “회원가입하기” button on the main page and clicks “개인 유저 가입하기”.
+`Scenario` User clicks “회원가입하기” button on the main page and clicks “개인 유저 가입하기” and provide their .
 
 `Given` the user has written `example@snu.ac.kr` in an email address form 
 
