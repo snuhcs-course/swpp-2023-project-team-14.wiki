@@ -446,8 +446,8 @@ Story #1-1: Sign up as an individual user.
 
 Story #2-6: Use the feature ‘personalized recommendation’
 
-Story #3-2: Display a filtered set of events in list view
+Story #3-3: Searching Events in List View with Filters Applied
 
 Story #3-4: Viewing events in detail
 
-Story #3-9: Post a new event
+Story #3-7: Post a new event
