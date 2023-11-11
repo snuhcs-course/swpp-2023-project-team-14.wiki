@@ -49,25 +49,31 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 
 `As a`  individual non-member SNU student eager to check out the ongoing events, 
 
-`I can` enter my basic information and preferences and create a new account 
+`I can` enter my basic information and preferences while creating a new account 
 
 `so that` I can register and receive information of diverse events held at SNU.
 
 ### User Acceptance Criteria
 
-`Scenario` User clicks “회원가입하기” button on the main page and clicks “개인 유저 가입하기” and provide their .
+`Scenario` User clicks “회원가입하기” button on the main page and clicks “개인 유저 가입하기” and provide their preferences.
 
 `Given` the user has written `example@snu.ac.kr` in an email address form 
 
 `When` the user clicks sign up button 
 
-`Then` ****the user should see “The link for signing up is sent to your email” and the mail which contains the sign up link should be sent to `example@snu.ac.kr`.
+`Then` ****the user should see “The link for signing up is sent to your email” and the mail which contains the authorization code should be sent to `example@snu.ac.kr`.
 
-`Given` the user has given ID not already taken, same password to password and password confirmation, name, department to create an account 
+`Given` the user has given ID not already taken, same password to password and password confirmation, same authorization code within given validation time,
 
 `When` the user clicks a submit button 
 
-`Then` the account with given information(ID, password, name, department) should be created and the user should be logged in and redirected to the public calendar page. 
+`Then` ****the user is shown with a screen asking for basic information and preferences.
+
+`Given` the user types one's nickname, major, year one is in, student id, and multiple choices of interests,
+
+`When` the user clicks a submit button 
+
+`Then` the account with given information(ID, password and relevant user profile) should be created and the user should be logged in and redirected to the public calendar page. 
 
 ### Use case
 
