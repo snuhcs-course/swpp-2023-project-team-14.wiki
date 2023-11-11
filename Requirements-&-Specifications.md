@@ -479,25 +479,25 @@ There is at least one event in event list |
 
 ### User story
 
-`As a` student interested in participating the most popular events held next Tuesday,
+`As a` student interested in participating academic events held next Tuesday,
 
-`I can` designate the date and the minimum number of likes,
+`I can` designate the date and select category'academic',
 
-`so that` I can see the events held in that particular day and with minimum number of likes.
+`so that` I can see the academic events held in that particular day.
 
 ### User Acceptance Criteria
 
-`Scenario` User selects the date and the min/maximum number of likes/comments/favorites to filter out events of interest.
+`Scenario` User selects the date to filter out events and select one or two categories from 'academic' and 'festival'.
 
 `Given` that user is at the List view page with default filter settings. 
 
-`when` either choose the date and the minimum/maximum value of like/comments/favorites and press the apply/cancel button.,
+`when` either choose the start and end date, categories and press the apply/cancel button.,
 
 `then` the events should be adequately displayed following the applied filters if user applies and when user cancels previous list view is maintained.
 
 ### Use case
 
-| Goal | User wants to filter out events with minimum/maximum number of likes/comments/favorites that takes place on a certain day. |
+| Goal | User wants to filter out events that takes place on a certain day. |
 | --- | --- |
 | Primary actor | All user (SNU students + Event managers) |
 | Scope | List view page |
@@ -506,11 +506,11 @@ There is at least one event in event list |
 | Success end | Filter is successfully applied and the user is redirected to list view displaying the events filtered out correctly. |
 | Failure end | Event items are not filtered out accordingly. |
 | Trigger | 1. User presses the “apply” button after choosing the criteria. <br/>2. User presses the “cancel” button to return to previous settings.  |
-| Main success scenario | 1. User enters into list view page and presses the filter button<br/>2. Pop-up appears where user can select the date and the minimum/maximum number of likes/comments/favorites.<br/>3. User applies/cancels the filter settings.<br/>4. User is redirected to list view page with the settings applied. |
-| Extensions (error scenarios) | 1. User puts invalid values (other than unsigned integer numbers) to the maximum/minimum field.<br/>1.1 When user presses “apply”, it warns the user that only numbers are valid inputs and is not applied.<br/>1.2. When user presses “cancel”. User returns to previous list view. |
+| Main success scenario | 1. User enters into list view page and presses the filter button<br/>2. Pop-up appears where user can select the start and end dates and one or all two categories('academic' and 'festival').<br/>3. User applies/cancels the filter settings.<br/>4. User is redirected to list view page with the filters applied. |
+| Extensions (error scenarios) | 1. User does not select any category from available two check boxes showing 'academic' and 'festival'.<br/>1.1 When user presses “apply”, it warns the user should select at least one category.<br/>1.2. When user presses “cancel”. User returns to previous list view. |
 | Variations (alternative scenarios) | - |
 
-## Story **#3-3: Searching Events in List View**
+## Story **#3-3: Searching Events in List View with Filters Applied**
 
 ### User story
 
@@ -524,11 +524,11 @@ There is at least one event in event list |
 
 `Scenario` User types in search words in the search bar and relevant events are listed.
 
-`Given` that the user isat the List view page with (default) filter settings. 
+`Given` that the user is at the List view page with (default or provided) filter settings. 
 
 `when` the user inputs search word of interest,
 
-`then` in list view, only the events that match the user's search word in either their titles or descriptions, and also meet the previously applied filters, will be shown.
+`then` in list view, only the events that match the user's search word in either their titles or descriptions, and also meet the previously applied filters (start and end dates, category of event), will be shown.
 
 ### Use case
 
@@ -563,7 +563,7 @@ There is at least one event in event list |
 
 `when` the user clicks a specific event of interest,
 
-`then` the user is redirected to a detail view showing the event descriptions, likes, favorites, and comments. 
+`then` the user is redirected to a detail view showing the event descriptions, likes, favorites(scraps), and comments. 
 
 ### Use case
 
@@ -576,9 +576,9 @@ There is at least one event in event list |
 | Success end | The user is redirected to a detail view showing the event descriptions, likes, favorites, and comments. |
 | Failure end | Event description is not displayed, comments, likes and favorites are not updated. |
 | Trigger | User clicks the specific event. |
-| Main success scenario | 1. User enters into list view page with certain filter options or search words.<br/>2. User clicks the event of interest and is redirected to the detail view of the event.<br/>3. The detail page shows the title, post date, post owner, post general-tag, post tag, content section, TP of events, report button, comment section, like button.<br/>4. Comment section should include the user’s nickname |
+| Main success scenario | 1. User enters into list view page with certain filter options or search words.<br/>2. User clicks the event of interest and is redirected to the detail view of the event.<br/>3. The detail page shows the title, post date, post owner, post category('academic' and 'festival'), content section, TP of events, like button.|
 | Extensions (error scenarios) | 1. Post is erased at the time when the user clicks.<br/>1.1 The user is redirected to “Post is Deleted, Try again” page |
-| Variations (alternative scenarios) | 1. User presses like, favorite, report button or leaves/likes/deletes comment. |
+| Variations (alternative scenarios) | 1. User presses like or favorite. |
 
 ## Story **#3-5: Press Likes, Favorites in Detailed View**
 
@@ -666,7 +666,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 
 ### User Acceptance Criteria
 
-`Scenario` Event manager posts the event indicating TPO and details.
+`Scenario` Event manager (Group user) posts the event indicating TPO and details.
 
 `Given` that the user is at list view page,
 
@@ -678,14 +678,14 @@ The scenario for pressing the like button on an event is similar, but instead of
 
 | Goal | User wants to post new event. |
 | --- | --- |
-| Primary actor | Event Mangers (Group Members) |
+| Primary actor | Event Mangers (Group Users) |
 | Scope | List View, Post View |
 | Level | User |
-| Precondition | Signed in event manager user in list view. |
+| Precondition | Signed in group user in list view. |
 | Success end | The post is successfully stored into the DB. Other users can view the details of the event and can be found in list view.  |
 | Failure end | Events are not properly posted. List views do not show the updated event.  |
-| Trigger | Event manager hits the visible “post” icon from list view.  |
-| Main success scenario | 1. User (event manager) hits the “post” icon from list view.<br/>2. User is redirected to a post view.<br/>3. User fills up the essential information (event name, organization, start/end dates, place, hours, descriptions)<br/>4. When selecting the date, the user can press the date icon and the calendar drop-down appears where the user can select the date.<br/>5. User can add photos if necessary by clicking the “attach photos”. The user will be able to select photos from its local “gallery”.<br/>6. User hits the post button and is sent to the DB.<br/>7. All users can find the event in list view, detail view, and home page.  |
+| Trigger | Group user hits the visible “post” icon from list view.  |
+| Main success scenario | 1. User (event manager) hits the “post” icon from list view.<br/>2. User is redirected to a post view.<br/>3. User fills up the essential information (event name, organization, post category('academic' and 'festival'), start/end dates, place, hours, descriptions)<br/>4. When selecting the date, the user can press the date icon and the calendar  appears where the user can select the date.<br/>5. User can add photos if necessary by clicking the “attach photos”. The user will be able to select photos from its local “gallery”.<br/>6. User hits the post button and is sent to the DB.<br/>7. All users can find the event in list view, detail view, and home page.  |
 | Extensions (error scenarios) | 1. User (event manager) does not fill in the designated “essential informations” and hits the post button.<br/>1.1 User is warned that it must add the missing information to complete posting the event and does not post the event.<br/>2. The photo to upload is invalid (not supported file extensions)<br/>2.1 User is warned that it must add photos with the following file extensions (png, jpg, jpeg, HEIC, etc.) |
 | Variations (alternative scenarios) | - |
 
