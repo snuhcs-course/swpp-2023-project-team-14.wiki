@@ -61,13 +61,13 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 
 `When` the user clicks sign up button 
 
-`Then` ****the user should see “The link for signing up is sent to your email” and the mail which contains the authorization code should be sent to `example@snu.ac.kr`.
+`Then` the user should see “The link for signing up is sent to your email” and the mail which contains the authorization code should be sent to `example@snu.ac.kr`.
 
 `Given` the user has given ID not already taken, same password to password and password confirmation, same authorization code within given validation time,
 
 `When` the user clicks a submit button 
 
-`Then` ****the user is shown with a screen asking for basic information and preferences.
+`Then` the user is shown with a screen asking for basic information and preferences.
 
 `Given` the user types one's nickname, major, year one is in, student id, and multiple choices of interests,
 
@@ -407,34 +407,34 @@ There is at least one event in event list |
 
 ### User story
 
-`As a` user,
+`As a` SNU student willing to participate an event that intrigues him/her,
 
 `I can` touch a button for ‘personalized recommendation’,
 
-`so that` I can see 5 events interesting me the most
+`so that` I can see multiple events that may possibly fit into my personal interests.
 
 ### User Acceptance Criteria
 
-`Scenario` Personally recommended 5 events should be shown with modal
+`Scenario` Personally recommended events which are determined by his/her interests summarized from his/her likes/favorites histories and basic user profile should be displayed in a pop-up screen.
 
-`Given` that I am at the Home screen and there is no modal on the screen,
+`Given` that I am at the Home screen and there is no pop-up existing in the screen,
 
 `when` I touch a button for ‘personalized recommendation’,
 
-`then` modal should open and recommend 5 events that interest me
+`then` recommendation screen should pop-up and display the events recommended.
 
 ### Use case
 
-| Goal | User wished to be recommended some interesting events only for him/her |
+| Goal | User is recommended with future/ongoing events that may fit his/her interest|
 | --- | --- |
-| Primary actor | All user |
+| Primary actor | Individual user |
 | Scope | Home page |
-| Level | User |
-| Precondition | User is at the Home Screen with no modal opened |
-| Success end | Modal appears and contains personalized events |
-| Failure end | Modal doesn’t appears / contains not personalized events |
-| Trigger | User touches a button for personalized recommendation |
-| Main success scenario | 1. User enters into Home page<br/>2. Home page presents event list<br/>3. User touches a personalized recommendation button<br/>4. Modal is opened with 5 events personalized for the user |
+| Level | Individual user |
+| Precondition | User is at the Home Screen with no pop-up screen opened |
+| Success end | Screen pops-up and contains personalized events |
+| Failure end | Pop-up screen doesn’t appear / does not contain personalized events / events shown were already held in past |
+| Trigger | Individual user clicks a button for personalized recommendation |
+| Main success scenario | 1. User enters into Home page<br/>2. Home page presents event list<br/>3. User touches a personalized recommendation button<br/>4. Recommendation screen is popped-up displaying ongoing/future events that may fit the user's interests. |
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
 
