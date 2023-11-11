@@ -6,8 +6,10 @@ delete the User Story: Change the sorting.
 delete the User Story: Post Comments.  
 delete the User Story: Report Event.  
 change User Interface Requirements.  
-
-
+**Rev. 2023/11/11 16:13 ver 1.2(By Donghyun Yun)**.  
+delete the User Story: Settings.    
+delete all components envolving comments or reporting.    
+modify the filters being applied in event list view. 
 
 
 
@@ -481,7 +483,7 @@ There is at least one event in event list |
 
 `As a` student interested in participating academic events held next Tuesday,
 
-`I can` designate the date and select category'academic',
+`I can` designate the date and select category 'academic',
 
 `so that` I can see the academic events held in that particular day.
 
@@ -723,78 +725,6 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Main success scenario | 1. The user presses the “즐겨찾기” button for the event.<br/>2. In the database, the user’s list of favorites is updated and shows up on the favorites page. |
 | Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
-
-## Story **#5: Settings**
-
-## Story #5-1: Change the settings
-
-### User story
-
-`As a` student eager to change the settings,
-
-`I can` scroll down and click setting lists,
-
-`so that` I can change all settings possible in page.
-
-### User Acceptance Criteria
-
-`Scenario` user should move to setting detail page
-
-`Given`  that i am at the settings page
-
-`when` i touch the settings tap,
-
-`then` i move to detailed settings page
-
-### Use case
-
-| Goal | User wants to change the settings |
-| --- | --- |
-| Primary actor | All user |
-| Scope | Settings page |
-| Level | User |
-| Precondition | User is at the Setting Screen with no modal opened |
-| Success end | user can scroll the settings page and when clicked, user can move to settings detail page |
-| Failure end | user cannot scroll down. <br/> user cannot move to settings detail page. |
-| Trigger | User enters Settings page<br/>User click the settings detail. |
-| Main success scenario | 1. Click “내 계정”<br/>1.1. move to account page<br/>2. alarm settings toggle on/off<br/>3. Click “서비스 이용약관”<br/>3.1. Show “서비스 이용약관”<br/>4. Click “개인정보처리방침”<br/>4.1. Show “개인정보처리방침”<br/>5. Click “문의하기”<br/>5.1. Show “문의하기”<br/>6. Click “로그아웃”<br/>6.1. User should see the message “로그아웃하시겠습니까”<br/>6.2. User Click “로그아웃”<br/>6.3. User log out |
-| Extensions (error scenarios) | user cannot move to detailed settings page <br/> user cannot scroll down the settings  |
-| Variations (alternative scenarios) | 3. User scroll the list horizontally<br/>3.1 The list remains same |
-
-## Story #5-2: Change user preferences
-
-### User story
-
-`As a` student eager to change my preferences,
-
-`I can` scroll down and toggle various settings on the account page,
-
-`so that` I can customize all available options.
-
-### User Acceptance Criteria
-
-`Scenario` user preferences should be seen and changed
-
-`Given` that the user is at the account settings page
-
-`when` user clicks a button on the page,
-
-`then` the option for personal information tracking should be turned on/off, or the “관심사” dropdown should be changed
-
-### Use case
-
-| Goal | User wants to change the account settings |
-| --- | --- |
-| Primary actor | All user |
-| Scope | Account Settings page |
-| Level | User |
-| Precondition | User is at the Account Setting Screen with no modal opened |
-| Success end | user can scroll the account settings page and when clicked<br/>user can change the account settings |
-| Failure end | user cannot scroll down<br/>user cannot change the settings |
-| Trigger | User enters Settings page <br/>User click the setting change button. |
-| Main success scenario | 1. Change the “관심사”<br/>2. “앱이 추적을 요청하도록 허용” toggle on/off |
-| Extensions (error scenarios) | user cannot change the settings<br/>user cannot scroll down the settings  |
-| Variations (alternative scenarios) | 3. User scroll the list horizontally<br/>3.1 The list remains same |
 
 ## Non-functional Requirements
 
