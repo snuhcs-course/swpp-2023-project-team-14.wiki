@@ -6,7 +6,7 @@ delete the User Story: Change the sorting.
 delete the User Story: Post Comments.  
 delete the User Story: Report Event.  
 change User Interface Requirements.  
-**Rev. 2023/11/11 16:13 ver 1.2(By Donghyun Yun)**.  
+**Rev. 2023/11/11 16:13 ver 1.2(By Jun-Young Lee)**.  
 delete the User Story: Settings.    
 delete all components envolving comments or reporting.    
 modify the filters being applied in event list view. 
