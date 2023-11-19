@@ -9,7 +9,7 @@ change User Interface Requirements.
 **Rev. 2023/11/11 16:13 ver 1.2(By Jun-Young Lee)**.  
 delete the User Story: Settings.    
 delete all components envolving comments or reporting.    
-modify the filters being applied in event list view. 
+modify the filters being applied in event list view.     
 **Rev. 2023/11/19 18:20 ver 1.2(By Jun-Young Lee)**.  
 Update wireframe related to posting and filtering in list view. 
 
