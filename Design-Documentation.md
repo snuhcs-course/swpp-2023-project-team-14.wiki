@@ -14,7 +14,7 @@ Edit five key user stories.
 Fully remove comments in frontend components.  
 Delete settings feature.   
 
-**Rev. 2023/11/19 17:31 ver 1.2 (By Jun-Young Lee)**.      
+**Rev. 2023/11/19 17:31 ver 1.3 (By Jun-Young Lee)**.      
 Modify urls for backend api. 
 
 # Members
