@@ -14,6 +14,9 @@ Edit five key user stories.
 Fully remove comments in frontend components.  
 Delete settings feature.   
 
+**Rev. 2023/11/19 17:31 ver 1.2 (By Jun-Young Lee)**.      
+Modify urls for backend api. 
+
 # Members
 
 안유리, 윤동현, 이성민, 이준영, 조성준
@@ -400,9 +403,9 @@ Algorithms:
 | --- | --- | --- |
 | base url = /api/ |  |  |
 | 회원가입 |  |  |
-| /signup/verify_email | Post | 회원가입 → 인증코드 발송용 이메일 입력 |
-| /signup/verify_code | Post | 인증코드 확인 |
-| /signup/check_nickname | Post | 닉네임 중복 체크 |
+| /verify_snu_email | Post | 회원가입 → 인증코드 발송용 이메일 입력 |
+| /verify_code | Post | 인증코드 확인 |
+| /check_nickname | Post | 닉네임 중복 체크 |
 | /signup | Post | 회원가입 |
 | 로그인 |  |  |
 | /signin | Post | 로그인 |
@@ -411,19 +414,19 @@ Algorithms:
 | /find/verify_code | Post | 인증코드 확인 |
 | /find/change_password | Post | 비밀번호 변경 |
 | 홈화면 |  |  |
-| /home/event | Get | 오늘 예정된 행사 리스팅 |
-| /home/event/filter?category={category}&date={date} | Get | 날짜 & 카테고리 변경 |
-| /home/event/recommend?user_{user_id} | Get | 개인 맞춤 추천 |
-| /home/event/{event_id} | Get | 이벤트 상세 조회 |
+| /post/festival/1/date/{today_date}/{today_date}/ | Get | 오늘 예정된 행사 리스팅 |
+| /post/festival/0or1/date/{date}/{date} | Get | 날짜 & 카테고리 변경 |
+| /post/recommend/ | Get | 개인 맞춤 추천 |
+| /post/{post_id} | Get | 이벤트 상세 조회 |
 | 즐겨찾기 화면 |  |  |
 | /favorite | Get | 즐겨찾기한 이벤트 리스팅 |
 | 게시판 화면 |  |  |
-| /board/list | Get | 오늘 이후의 모든 이벤트 리스팅 |
-| /board/list/{event_id} | Get | 이벤트 상세 페이지 |
-| /board/list/search | Post | json으로 이벤트 검색 & 필터링 |
-| /board/list/{event_id}/like | Post,Delete | 게시물 좋아요 |
-| /board/list/{event_id}/favorite | Post,Delete | 게시물 즐겨찾기 |
-| /board/list/post | Post | 게시물 등록 |
+| /post/start_date/{start_date} | Get | 오늘 이후의 모든 이벤트 리스팅 |
+| /post/{post_id} | Get | 이벤트 상세 페이지 |
+| /post/keyword/{keyword}/ | Post | json으로 이벤트 검색 & 필터링 |
+| /post/like/<int:post_id> | Patch | 게시물 좋아요 |
+| /post/favorite/<int:post_id>/ | Patch | 게시물 즐겨찾기 |
+| /post/ | Post | 게시물 등록 |
 | 설정 화면 |  |  |
 | /setting/{user_id}/signout | Post | 로그아웃 |
 
