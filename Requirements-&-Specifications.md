@@ -560,24 +560,24 @@ There is at least one event in event list |
 
 ### User Acceptance Criteria
 
-`Scenario` User clicks the specific event from the list view and scrolls down to see the details and comments.
+`Scenario` User clicks the specific event from the list view and scrolls down to see the details.
 
 `Given` that user is at the list view page. 
 
 `when` the user clicks a specific event of interest,
 
-`then` the user is redirected to a detail view showing the event descriptions, likes, favorites(scraps), and comments. 
+`then` the user is redirected to a detail view showing the event descriptions, likes, favorites(scraps). 
 
 ### Use case
 
-| Goal | User wants to view the specific event and its comments. |
+| Goal | User wants to view the specific event. |
 | --- | --- |
 | Primary actor | All user (SNU students + Event managers) |
 | Scope | List View, Detail View |
 | Level | User |
 | Precondition | Signed in user in list view. |
-| Success end | The user is redirected to a detail view showing the event descriptions, likes, favorites, and comments. |
-| Failure end | Event description is not displayed, comments, likes and favorites are not updated. |
+| Success end | The user is redirected to a detail view showing the event descriptions, likes, favorites. |
+| Failure end | Event description is not displayed, likes and favorites are not updated. |
 | Trigger | User clicks the specific event. |
 | Main success scenario | 1. User enters into list view page with certain filter options or search words.<br/>2. User clicks the event of interest and is redirected to the detail view of the event.<br/>3. The detail page shows the title, post date, post owner, post category('academic' and 'festival'), content section, TP of events, like button.|
 | Extensions (error scenarios) | 1. Post is erased at the time when the user clicks.<br/>1.1 The user is redirected to “Post is Deleted, Try again” page |
