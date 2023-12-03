@@ -1,17 +1,21 @@
 # Requirements & Specifications.  
 **Rev. 2023/10/08 17:25 ver 1.0 (By Songmin Lee)**.  
-Initial Creation.  
+Initial Creation.      
+
 **Rev. 2023/11/05 20:48 ver 1.1(By Donghyun Yun)**.  
 delete the User Story: Change the sorting.  
 delete the User Story: Post Comments.  
 delete the User Story: Report Event.  
-change User Interface Requirements.  
+change User Interface Requirements.      
+
 **Rev. 2023/11/11 16:13 ver 1.2(By Jun-Young Lee)**.  
 delete the User Story: Settings.    
 delete all components envolving comments or reporting.    
-modify the filters being applied in event list view.     
+modify the filters being applied in event list view.         
+
 **Rev. 2023/11/19 18:20 ver 1.3(By Jun-Young Lee)**.  
-Update wireframe related to posting and filtering in list view.     
+Update wireframe related to posting and filtering in list view.         
+
 **Rev. 2023/12/03 21:20 ver 1.4(By Seongjun Jo)**.  
 update User Interface Requirements to the latest version.    
 update Functional Requirements to the latest version.    
