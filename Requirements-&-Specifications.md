@@ -11,7 +11,7 @@ delete the User Story: Settings.
 delete all components envolving comments or reporting.    
 modify the filters being applied in event list view.     
 **Rev. 2023/11/19 18:20 ver 1.3(By Jun-Young Lee)**.  
-Update wireframe related to posting and filtering in list view. 
+Update wireframe related to posting and filtering in list view.     
 **Rev. 2023/12/03 21:20 ver 1.4(By Seongjun Jo)**.  
 update User Interface Requirements to the latest version.    
 update Functional Requirements to the latest version.    
@@ -64,21 +64,25 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 
 `Given` the user has written `example@snu.ac.kr` in an email address form 
 
-`When` the user clicks sign up button 
+`When` the user clicks code send button 
 
-`Then` the user should see “The link for signing up is sent to your email” and the mail which contains the authorization code should be sent to `example@snu.ac.kr`.
+`Then` the user should see a toast “The code for verifying is sent to your email” and the mail which contains the authorization code should be sent to `example@snu.ac.kr`.
 
-`Given` the user has given ID not already taken, same password to password and password confirmation, same authorization code within given validation time,
+***
 
-`When` the user clicks a submit button 
+`Given` the user types correct authorization code within given validation time,
 
-`Then` the user is shown with a screen asking for basic information and preferences.
+`When` the user clicks a next button 
 
-`Given` the user types one's nickname, major, year one is in, student id, and multiple choices of interests,
+`Then` the user is shown with a screen asking for setting password, basic information, and terms of usage & privacy policy.
 
-`When` the user clicks a submit button 
+***
 
-`Then` the account with given information(ID, password and relevant user profile) should be created and the user should be logged in and redirected to the public calendar page. 
+`Given` the user types password, nickname, department, class(like '17학번'), multiple choices of interests, agreement to app policies,
+
+`When` the user clicks a signup button 
+
+`Then` the account with given information(saved user profile) should be created and the user should be navigated to the login page. 
 
 ### Use case
 
@@ -89,9 +93,9 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Level | Non-member |
 | Precondition | User has not created an account with the SNU email |
 | Success end | User can access the public calendar page.  |
-| Failure end | Redirect to the first page. |
+| Failure end | Warned with toast |
 | Trigger | User clicks “회원가입하기” on the main page and clicks “개인 유저 가입하기”. |
-| Main success scenario | 1. Verify via SNU email<br/>    1.1. The main page shows a form for SNU email.    1.2. A user writes the SNU email address and clicks a “인증번호 발송” button.<br/>        1.2.1. The SNU id is automatically set as the user’s id.<br/>    1.3. The “인증번호 6자리” field appears on the same page.<br/>    1.4. The user gets a verification code via his/her SNU email address.<br/>    1.5. The user enters the code into the “인증번호 6자리” field.<br/>    1.6. The user clicks “다음” button.<br/>2. Set password<br/>    2.1. The sign up page shows a form for password and password confirmation.<br/>    2.2. The user fills out the forms and clicks the “다음” button.<br/>3. Enter information<br/>    3.1. The sign up page shows a form for nickname, department, class, and a field of interest.<br/>    3.2. The user fills out the forms and clicks the “다음” button.<br/>4. Agree on privacy policy<br/>    4.1. The sign up page shows a link to terms of service.<br/>    4.2. The users checks checkboxes and clicks “동의 후 회원가입” button<br/>5. Welcome page<br/>    5.1. The sign up page shows “행샤 가입이 완료되었습니다!”<br/>    5.2. The user becomes logged in and is redirected to the public calendar page when he clicks “행샤 둘러보기” button. |
+| Main success scenario | 1. Verify via SNU email<br/>    1.1. The main page shows a form for SNU email.<br/>    1.2. A user writes the SNU email address and clicks a “인증번호 발송” button.<br/>        1.2.1. The SNU id is automatically set as the user’s id.<br/>    1.3. The “인증번호 6자리” field appears on the same page.<br/>    1.4. The user gets a verification code via his/her SNU email address.<br/>    1.5. The user enters the code into the “인증번호 6자리” field.<br/>    1.6. The user clicks “다음” button.<br/>2. Set password<br/>    2.1. The sign up page shows a form for password and password confirmation.<br/>    2.2. The user fills out the forms and clicks the “다음” button.<br/>3. Enter information<br/>    3.1. The sign up page shows a form for nickname, department, class, and a field of interest.<br/>    3.2. The user fills out the forms and clicks the “다음” button.<br/>4. Agree on privacy policy<br/>    4.1. The sign up page shows buttons triggering terms of service modal.<br/>    4.2. The users checks checkboxes and clicks “동의 후 회원가입” button<br/>5. Welcome page<br/>    5.1. The sign up page shows “행샤 가입이 완료되었습니다!”<br/>    5.2. The user is navigated to the login screen when he clicks “로그인 하러 가기” button. |
 | Extensions (error scenarios) | 1. The email does not exist.<br/>2. The user puts an already existing ID.<br/>3. The user does not fill all forms in the sign up page.<br/>4. Values in Password and Password confirmation are different. |
 | Variations (alternative scenarios) | - |
 
@@ -113,7 +117,7 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 
 `When` the user clicks “단체 유저 가입하기” button 
 
-`Then` ****the user should see “How to authenticate your group” page.
+`Then` the user should see “How to authenticate your group” page.
 
 ### Use case
 
@@ -123,11 +127,11 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Scope | Sign up page |
 | Level | User |
 | Precondition | User has not created an account with the SNU email |
-| Success end | User can access the public calendar page.  |
-| Failure end | Redirect to the first page. |
-| Trigger | User clicks “회원가입하기” on the main page and clicks “개인 유저 가입하기”. |
+| Success end | User can login the app.  |
+| Failure end | User cannot login the app |
+| Trigger | User clicks “회원가입하기” on the main page and clicks “단체 유저 가입하기”. |
 | Main success scenario | 1. The main page shows the way to authenticate his/her group.<br/>2. The user sends an email including the group name, user name and documents to verify his/her group to the admin email.<br/>3. Admin register the group user account and sends an email to the user.<br/>4. The user can log in using the account information sent via email. |
-| Extensions (error scenarios) | Redirect to the first page |
+| Extensions (error scenarios) | - |
 | Variations (alternative scenarios) | - |
 
 ## Story #1-3: Sign in
@@ -148,7 +152,7 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 
 `When` the user clicks sign in button 
 
-`Then` the user should be logged in with the corresponding account and redirected to the public calendar page.
+`Then` the user should be logged in with the corresponding account and redirected to the home screen.
 
 ### Use case
 
@@ -161,7 +165,7 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Success end | The user becomes logged in and is redirected to the public calendar page. |
 | Failure end | Redirect to the first page |
 | Trigger | User enters id/pw and clicks “로그인하기” button.  |
-| Main success scenario | 1. The main page shows a form for ID(SNU email) and password.<br/>2. The user fills out ID and password and clicks the “로그인 하기” button.<br/>3. The user becomes logged in and is redirected to the public calendar page. |
+| Main success scenario | 1. The main page shows a form for ID(SNU email) and password.<br/>2. The user fills out ID and password and clicks the “로그인 하기” button.<br/>3. The user becomes logged in and is redirected to the home screen. |
 | Extensions (error scenarios) | 1. There is no user matching the provided ID and password.<br/>2. The user does not fill ID or password. |
 | Variations (alternative scenarios) | - |
 
@@ -171,7 +175,7 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 
 `As a` registered user, 
 
-`I can` send an email to my SNU email and reset my password, 
+`I can` send an verification code to my SNU email and reset my password, 
 
 `so that` I can sign in the app when I forget my password.
 
@@ -183,11 +187,21 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 
 `Then` the user should be redirected to reset password page.
 
+***
+
 `Given` the user has created an account of which ID is `example_snu_id`  and filled out the form in the reset password page 
 
-`When` the user clicks the submit button 
+`When` the user clicks the code send button 
 
-`Then` the mail that contains temporary new password should be sent to `example_snu_id@snu.ac.kr`
+`Then` the mail that contains verification code should be sent to `example_snu_id@snu.ac.kr`
+
+***
+
+`Given` the user types correct code,
+
+`When` the user clicks the next button,
+
+`Then` the user can set new password.
 
 ### Use case
 
@@ -200,69 +214,17 @@ The subsequent table provides a comparison of “Haengsha” and its rival servi
 | Success end | The user is redirected to the first page with new password |
 | Failure end | The user is redirected to the first page without new password |
 | Trigger | User clicks “비밀번호 찾기” link on the main page |
-| Main success scenario | 1. The reset password page shows a form for SNU email.<br/>2. Verify via SNU email<br/>    2.1. A user writes the SNU email address and clicks a “인증번호 발송” button.<br/>    2.2. The “인증번호 6자리” field appears on the same page.<br/>    2.3. The user gets verification code via his/her SNU email address.<br/>    2.4. The user enters the code into the “인증번호 6자리” field.<br/>    2.5. The user clicks “다음” button.<br/>3. Reset password<br/>    3.1. The sign up page shows a form for password and password confirmation.<br/>    3.2. The user fills out the forms and clicks the “변경 완료하기” button.<br/>4. The user is redirected to the main page |
+| Main success scenario | 1. The reset password page shows a form for SNU email.<br/>2. Verify via SNU email<br/>    2.1. A user writes the SNU email address and clicks a “인증번호 발송” button.<br/>    2.2. The “인증번호 6자리” field appears on the same page.<br/>    2.3. The user gets verification code via his/her SNU email address.<br/>    2.4. The user enters the code into the “인증번호 6자리” field.<br/>    2.5. The user clicks “다음” button.<br/>3. Reset password<br/>    3.1. The sign up page shows a form for password and password confirmation.<br/>    3.2. The user fills out the forms and clicks the “변경 완료하기” button.<br/>4. The user is encounters "비밀번호 변경이 완료되었습니다." with "로그인 하러 가기" button.<br/>5. The user is redirected to the login screen |
 | Extensions (error scenarios) | 1. There is no user matching the provided email.<br/>2. The user does not fill email. |
 | Variations (alternative scenarios) | - |
 
 ## Story #1-5: Change the password
 
-### User story
-
-`As a` student eager to change the password,
-
-`I can` set another password and click the “비밀번호 변경” 버튼,
-
-`so that` I can change the password.
-
-### User Acceptance Criteria
-
-1. **Given** the user change  the password from “godti1010“ to “godti1919”  **When** the user clicks “비밀번호 변경” button **Then** the user should see “비밀번호가 변경되었습니다” and the user’s password be changed.
-
-### Use Case
-
-| Goal | User wants to change the password |
-| --- | --- |
-| Primary actor | All user |
-| Scope | Account  page |
-| Level | User |
-| Precondition | User is at the Account Screen with no modal opened |
-| Success end | user enter the current password correctly and user type another password from last one, and user change the password. |
-| Failure end | user type the current password incorrectly or user type the same password as current one or user didn’t submit appropriate password form<br/>user cannot change the password |
-| Trigger | User enters Account page and user click the “비밀번호 변경하기” |
-| Main success scenario | 1. Change password<br/>    1.1. The account page shows a form for new password(include confirmation) and current password.<br/>    1.2. A user writes the current password<br/>    1.3. A user writes the new password and confirm the new password and then clicks a “비밀번호 변경” button.<br/>    1.4. The “비밀번호가 변경되었습니다” message appears on the same page. |
-| Extensions (error scenarios) | user cannot change the password.<br/>user cannot scroll down the settings |
-| Variations (alternative scenarios) | 3. User scroll the list horizontally<br/>    3.1 The list remains same |
+- This use case is not supported in the latest version(ver 1.4).
 
 ## Story #1-6: Account Deactivation
 
-### User story
-
-`As a` student eager to deactivate account,
-
-`I can` click the button on the page,
-
-`so that` I can deactivate account.
-
-### User Acceptance Criteria
-
-1. **Given** the user check the “동의합니다”  **When** the user clicks “확인”  **Then** the user should see “회원탈퇴가 완료되었습니다.” 
-2. **Given** the user does not check the “동의합니다”  **When** the user clicks “확인”  **Then** the “확인” should be unactivated.
-3. **Given** the user check the “동의합니다”  **When** the user clicks “취소”  **Then** nothing happens and pop down the “탈퇴하기”
-
-### Use case
-
-| Goal | User wants to deactivate account |
-| --- | --- |
-| Primary actor | All user |
-| Scope | Account  page |
-| Level | User |
-| Precondition | User is at the Account Screen with no modal opened |
-| Success end | user account deactivate |
-| Failure end | user account is not deactivate |
-| Trigger | User enters Account page <br/>User click the “탈퇴하기” |
-| Main success scenario | 1. Click “탈퇴하기”<br/>    1.1. user see the warning message about deactivation<br/>    1.2. user check the checkbox “동의합니다”<br/>    1.3. deactivation success. |
-| Extensions (error scenarios) | user check the “동의합니다” , but deactivation failure. |
-| Variations (alternative scenarios) | 3. User scroll the list horizontally<br/>3.1 The list remains same |
+- This use case is not supported in the latest version(ver 1.4).
 
 ## Story #2: Home Page
 
@@ -334,8 +296,8 @@ There is at least one event in event list |
 | Failure end | Modal doesn’t appear / contains wrong information |
 | Trigger | User touches an event item |
 | Main success scenario | 1. User enters into Home page <br/> 2. Home page presents event list <br/> 3. User touches an event item <br/> 4. Modal is opened with detail information of the event |
-| Extensions (error scenarios) | - |
-| Variations (alternative scenarios) | 3. User touches nudge item <br/> 3.1. Item is not touchable, nothing happens |
+| Extensions (error scenarios) | 2. No events are scheduled. |
+| Variations (alternative scenarios) | 2. User encounters a guiding text. |
 
 ## Story #2-3: Change the category between ‘Festival’ and ‘Academic’
 
@@ -447,38 +409,8 @@ There is at least one event in event list |
 
 ## Story **#3-1: Display in List View**
 
-### User story
-
-`As a` student eager to participate some events,
-
-`I can` scroll down the event list,
-
-`so that` I can see all events in the near future with the most liked being shown top.
-
-### User Acceptance Criteria
-
-`Scenario` Event items should be scrolled in the list.
-
-`Given` that I am at the List view page with (default) filter settings. 
-
-`when` I scroll the event items in the list,
-
-`then` the events should be arranged in such a way that when you scroll, they move either upward or downward on your screen, allowing you to see all the filtered events in the order of likes they have received.
-
-### Use case
-
-| Goal | User wants to see present events and events in the near future |
-| --- | --- |
-| Primary actor | All user |
-| Scope | List view page |
-| Level | User |
-| Precondition | Signed in user in list view in (default) filter settings. |
-| Success end | All events are listed in  |
-| Failure end | Event items don’t move / Some events are missing  |
-| Trigger | User enters into List view page |
-| Main success scenario | 1. User enters into list view page<br/>2. List view page presents event list filtered out accordingly<br/>3. User scrolls the list<br/>4. All event items move upward/downward <br/>5. Given the user is SNU student, post button is not visible.<br/>6. Given the user is an event manager, post button visible.<br/>7. Given event1 has 300 likes and event2 has 400 likes, event2 has the priority in list view.<br/>8. event1and event2 have same number of likes, the event that takes place earlier has the priority in list view. |
-| Extensions (error scenarios) | - |
-| Variations (alternative scenarios) | 1. User scroll the list horizontally (Stays the same).<br/>2. Group users click the post button to post events.<br/>3. Users click individual events to view in detail.<br/>4. Users select filters to filter out events. |
+- This use case is not supported in the latest version(ver 1.4).
+- Story #3-2 and #3-3 replace this.
 
 ## Story **#3-2: Filtering in List View**
 
@@ -547,8 +479,8 @@ There is at least one event in event list |
 | Failure end | 1. Event items that do not contain the search words appear. <br/>2. Filters are not applied. |
 | Trigger | User enters search word in search bar. |
 | Main success scenario | 1. User enters into list view page with certain filter options.<br/>2. User writes down search words into the search bar.<br/>3. User is redirected to a list view page that holds events that contains the search word in either their titles or descriptions.<br/>4. Among the selected events, the event with most like appear at top. |
-| Extensions (error scenarios) | 1. User inputs search word that is too long(>50) or too short (<2).<br/>1.1 User is warned with a message that user can only search for under 51 letters and over 1 letter.<br/>2. User types invalid search keywords such as special keys (eg., ! % @ #) and only whitespaces.<br/>2.1. User is warned with a message that special keys and strings consisted of only whitespaces are invalid.<br/>3. User inputs search word that is not contained in any of the events.<br/>3.1 User is redirected to a empty list view page with a message “No such Events.” |
-| Variations (alternative scenarios) | 1. User enters more than one word inside with blank space.<br/>1.1 Blank spaces are allowed, but we view the search word as whole. |
+| Extensions (error scenarios) | 1. User inputs search word that is too long(>50) or too short (<2).<br/>1.1 User is warned with a message that user can only search for under 51 letters and over 1 letter.<br/>2. User types invalid search keywords such as emojis and only whitespaces.<br/>2.1. User is warned with a message that special keys and strings consisted of only whitespaces are invalid.<br/>3. User inputs search word that is not contained in any of the events.<br/>3.1 User is redirected to a empty list view page with a message “No such Events.” |
+| Variations (alternative scenarios) | 1. Blank spaces are allowed, but we view the entire events(filter not applied). |
 
 ## Story **#3-4: Viewing Events in Detail**
 
@@ -614,7 +546,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Primary actor | All user (SNU students + Event managers) |
 | Scope | Detail View |
 | Level | User |
-| Precondition | Signed in user in detail view without the button being switched “on”. |
+| Precondition | Signed in user in detail view without posting like or favorite to the certain event before. |
 | Success end | The number of likes and favorites are updated and are filled with color to notify that the user has already pressed the button. |
 | Failure end | Icon does not change, numbers do not change. |
 | Trigger | User clicks the like/favorites button. |
@@ -649,7 +581,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Primary actor | All user (SNU students + Event managers) |
 | Scope | Detail View |
 | Level | User |
-| Precondition | Signed in user in detail view without the button being switched “on”. |
+| Precondition | Signed in user in detail view with posting like or favorite to the certain event before. |
 | Success end | The number of likes and favorites are updated and are filled with color to notify that the user has already pressed the button. |
 | Failure end | Icon does not change, numbers do not change. |
 | Trigger | User clicks the like/favorites button. |
@@ -690,8 +622,8 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Success end | The post is successfully stored into the DB. Other users can view the details of the event and can be found in list view.  |
 | Failure end | Events are not properly posted. List views do not show the updated event.  |
 | Trigger | Group user hits the visible “post” icon from list view.  |
-| Main success scenario | 1. User (event manager) hits the “post” icon from list view.<br/>2. User is redirected to a post view.<br/>3. User fills up the essential information (event name, organization, post category('academic' and 'festival'), start/end dates, place, hours, descriptions)<br/>4. When selecting the date, the user can press the date icon and the calendar  appears where the user can select the date.<br/>5. User can add photos if necessary by clicking the “attach photos”. The user will be able to select photos from its local “gallery”.<br/>6. User hits the post button and is sent to the DB.<br/>7. All users can find the event in list view, detail view, and home page.  |
-| Extensions (error scenarios) | 1. User (event manager) does not fill in the designated “essential informations” and hits the post button.<br/>1.1 User is warned that it must add the missing information to complete posting the event and does not post the event.<br/>2. The photo to upload is invalid (not supported file extensions)<br/>2.1 User is warned that it must add photos with the following file extensions (png, jpg, jpeg, HEIC, etc.) |
+| Main success scenario | 1. User (event manager) hits the “post” icon from list view.<br/>2. User is redirected to a post view.<br/>3. User fills up the essential information (event name, organization, post category('academic' and 'festival'), start/end dates, place, hours, descriptions)<br/>4. When selecting the date, the user can press the date icon and the calendar  appears where the user can select the date.<br/>5. User can add photos if necessary by clicking the “attach photos”. The user will be able to select photos from its local “gallery”.<br/>6. User clicks the post button and data is sent to the DB.<br/>7. All users can find the event in list view, detail view, and home page.  |
+| Extensions (error scenarios) | 1. User (event manager) does not fill in the designated “essential informations” and hits the post button.<br/>1.1 User is warned that it must add the missing information to complete posting the event and does not post the event. |
 | Variations (alternative scenarios) | - |
 
 ## Story #4: Favorites
@@ -722,12 +654,12 @@ The scenario for pressing the like button on an event is similar, but instead of
 | Scope | Detailed page for the event |
 | Level | User |
 | Precondition | User is signed in and at the detailed page for an event. |
-| Success end | The event shows up on the “favorites” page.  |
-| Failure end | The event is not listed on the “favorites” page. |
-| Trigger | The user presses the “즐겨찾기” button. |
+| Success end | The event marked as favorite shows up on the “favorites” page.  |
+| Failure end | The event marked as favorite is not listed on the “favorites” page. |
+| Trigger | The user presses the “즐겨찾기” button in bottom app bar. |
 | Main success scenario | 1. The user presses the “즐겨찾기” button for the event.<br/>2. In the database, the user’s list of favorites is updated and shows up on the favorites page. |
 | Extensions (error scenarios) | - |
-| Variations (alternative scenarios) | - |
+| Variations (alternative scenarios) | 2. Group user cannot mark event as favorite, so Favorite Screen shows guiding text rather than empty screen. |
 
 ## Non-functional Requirements
 
