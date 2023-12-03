@@ -17,7 +17,7 @@ Delete settings feature.
 **Rev. 2023/11/19 17:31 ver 1.3 (By Jun-Young Lee)**.      
 Modify urls for backend api. 
 
-**Rev. 2023/12/03 22:24 ver 1.4 (By SeongJun Jo)**.   
+**Rev. 2023/12/03 23:38 ver 1.4 (By SeongJun Jo)**.   
 update system architecture   
 update class diagrams    
 update implementation details      
@@ -39,12 +39,6 @@ update implementation details
 ![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/6f7a0707-0381-4c89-b14c-0988d4037153)
 
 ![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/5b314bd1-d2f0-4f8b-b66c-99e6d17de5e6)
-
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/f6aa23a0-1f82-45b0-8ac4-f191b7092362)
-
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/4465c8ee-95e5-44ee-a95a-9abdf47907a5)
-
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/c6a49336-c9f3-43f7-8208-200b3af5c135)
 
 ## Backend Class Diagrams
 
