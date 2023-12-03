@@ -374,40 +374,40 @@ There is at least one event in event list |
 | Extensions (error scenarios) | 3.2a. Choosen date is too past or future<br/>3.2a.1 Home page re-presents with no error and shows nudge item |
 | Variations (alternative scenarios) | 3. User select today<br/>3.1 Home page remains same |
 
-## Story #2-6: Use the feature ‘personalized recommendation’
+## Story #2-6: Use the feature “personalized recommendation”
 
 ### User story
 
-`As a` SNU student willing to participate an event that intrigues him/her,
+`As an` SNU student willing to participate an event that intrigues him/her,
 
-`I can` touch a button for ‘personalized recommendation’,
+`I can` press a button for “personalized recommendation”,
 
 `so that` I can see multiple events that may possibly fit into my personal interests.
 
 ### User Acceptance Criteria
 
-`Scenario` Personally recommended events which are determined by his/her interests summarized from his/her likes/favorites histories and basic user profile should be displayed in a pop-up screen.
+`Scenario` A pop-up screen should display personalized event recommendations based on the user’s history of likes/favorites and interests. This list of events should update once per day at 3am.
 
-`Given` that I am at the Home screen and there is no pop-up existing in the screen,
+`Given` that I am at the Home screen and there is no pop-up screen open,
 
-`when` I touch a button for ‘personalized recommendation’,
+`when` I press a button for “personalized recommendation”,
 
-`then` recommendation screen should pop-up and display the events recommended.
+`then` a modal with the message "오늘의 맞춤 추천이에요!" should pop up, along with a list of personalized recommendations of up to 10 events that are set to occur on or after the given day.
 
 ### Use case
 
-| Goal | User is recommended with future/ongoing events that may fit his/her interest|
+| Goal | User is recommended with future & ongoing events that may fit his interests |
 | --- | --- |
 | Primary actor | Individual user |
 | Scope | Home page |
 | Level | Individual user |
 | Precondition | User is at the Home Screen with no pop-up screen opened |
-| Success end | Screen pops-up and contains personalized events |
+| Success end | Modal pops-up and contains personalized event recommendations |
 | Failure end | Pop-up screen doesn’t appear / does not contain personalized events / events shown were already held in past |
-| Trigger | Individual user clicks a button for personalized recommendation |
-| Main success scenario | 1. User enters into Home page<br/>2. Home page presents event list<br/>3. User touches a personalized recommendation button<br/>4. Recommendation screen is popped-up displaying ongoing/future events that may fit the user's interests. |
+| Trigger | Individual user presses a button for personalized recommendation |
+| Main success scenario | 1. User enters the Home page<br/>2. Home page presents event list<br/>3. User presses a personalized recommendation button<br/>4. Recommendation screen is popped-up, displaying ongoing/future events that may fit the user's interests. |
 | Extensions (error scenarios) | - |
-| Variations (alternative scenarios) | - |
+| Variations (alternative scenarios) | 1. User is at the home screen with no pop-up screen open. User has signed up on the given day.<br/>1.1 User presses the personalized recommendation button.<br/>1.2 Recommendation screen pops up but does not display any events, as it is not yet 3am of the following day.<br/>2.Event organizer is at the home screen with no pop-up screen open.<br/>2.1 Event organizer presses the personalized recommendation button.<br/>2.2 No personalized event recommendations are provided for the user, as he is an event organizer. A modal with the message "단체 계졍은 추천 기능을 이용할 수 없어요" is shown. |
 
 ## Story #3: **List View & Search**
 
