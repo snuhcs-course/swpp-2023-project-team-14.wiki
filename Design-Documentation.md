@@ -204,7 +204,7 @@ update implementation details
 - Details:
     - Displays detailed information about a single event, including its description(title, place, duration etc.).
 - Algorithms:
-    - Takes a props and displays it. If user clickes Close button, `showEventCardPopup` is set to false and the dialog showing this is closed.
+    - Takes a props and displays it. If user clicks Close button, `showEventCardPopup` is set to false and the dialog showing this is closed.
 
 ### 7. RecommendEvent
 
@@ -217,138 +217,91 @@ update implementation details
     - Dialog displays a list of recommended events for a given user.
     - If the user is a group user, the recommendation is not supported and the instruction text is shown.
 - Algorithms:
-    - `showDialog` is set to true if user clickes Recommended Event button. Then it triggers to show the dialog of recommendation and calls `getRecommendationList(userToken)`.
+    - `showDialog` is set to true if user clicks Recommended Event button. Then it triggers to show the dialog of recommendation and calls `getRecommendationList(userToken)`.
     - `getRecommendationList(userToken)`: Gets a list of recommended events for the specified user with `GET /api/post/recommend`. The response is stored in the `recommendationList`.
 
 ### 8. BoardEventList
 
-- Props: None required initially.
+- Props:
+    - `boardList`: Initially an empty list `[]`. 
 - States:
-    - `events`: Initially an empty array to store event data.
-    - `startDate`: Initially empty to represent the start date filter.
-    - `endDate`: Initially empty to represent the end date filter.
-    - `minLikes`: Initially empty to represent the minimum likes filter.
-    - `maxLikes`: Initially empty to represent the maximum likes filter.
-    - `minFavorites`: Initially empty to represent the minimum favorites filter.
-    - `maxFavorites`: Initially empty to represent the maximum favorites filter.
-    - `searchQuery`: Initially an empty string to store the search query and search keywords.
-    - `selectedEventId`: Initially null to represent the ID of the selected event.
-    - `isGroupUser`: Initially false, to determine whether the user is a group user.
+    - `keyword`: Initially an empty string `""`.
+    - `filterModal`: Initially false.
+    - `startDatePick`: Initially false.
+    - `endDatePick`: Initially false.
+    - `eventId`: Initally `0`.
+    - `role`: Initially an empty string `""`. Set to "User" or "Group" when user logged in.
 - Details:
-    - Displays a list of events with event details.
-    - Provides a search bar to enter search queries and keywords.
-    - Allows users to apply filters based on date, likes, favorites, and search keywords.
-    - Users can scroll down to see more events.
-    - If the user is a group user, a "Post Event" button is visible to allow group users to create events and be redirected to the Event Posting Page.
-    - Clicking on an event will trigger the `onEventClick()` function to set the `selectedEventId`, and the user will be redirected to the Event Detail Page.
+    - Displays a list of events with each event's summary.
+    - Provides a search bar to enter keyword.
+    - Allows users to apply filters based on date and category.
+    - If the user is a group user, a "Post Event" button is visible to allow group users to create events and be navigated to the Event Post Page.
+    - Clicking on an event triggers `navigate()` and the user is navigated to the Event Detail Page.
 - Algorithms:
-    - `onInit()`: Initially, fetches a list of events from the `/board/list` endpoint using the GET method and stores them in the `events` state.
-    - `onStartDateFilterChange()` and `onEndDateFilterChange()`: Update the `startDate` and `endDate` states based on the selected start and end dates in the filter.
-    - `onLikesFilterChange()`,`onFavoritesFilterChange()`: Update the corresponding filter states (e.g., `minLikes`, `maxLikes`) based on user input.
-    - `onSearchInputChange()`:
-        - Updates the `searchQuery` state based on user input in the search bar. Validates search queries according to the provided JSON format.
-        - After updating the `searchQuery`, automatically trigger the `filterEvents()` function to perform a POST request to the `/board/list/search` API endpoint with the updated search query and filter criteria.
-    - `onSearchKeywordApply(keyword)`:
-        - Triggered when the user applies a search keyword (e.g., by pressing Enter in the search bar).
-        - Update the `searchQuery` state with the provided keyword.
-        - Automatically trigger the `filterEvents()` function to perform a POST request to the `/board/list/search` API endpoint with the updated search query and filter criteria.
-    - `filterEvents()`:
-        - Uses the POST method to call the `/board/list/search` endpoint with the request body containing all filter criteria (date, likes,  favorites) and the combined `searchQuery` (search keywords + user-entered search query).
-        - Handle cases where there are no matching events and redirect to an empty list view page with a "No such Events" message.
-    - `onEventClick(eventId)`:
-        - Triggered when a user clicks on an event.
-        - Set the `selectedEventId` state to the ID of the clicked event.
-        - Redirect the user to the Event Detail Page using the `/board/list/{event_id}` API endpoint, where `{event_id}` is the `selectedEventId`.
-    - `onPostEventClick()`:
-        - Triggered when a group user clicks the "Post Event" button.
-        - Redirect the user to the Event Posting Page.
+    - `onValueChange()`: Set user input of `keyword` as value.
+    - `filterModal`: Set to true if user clicks filter. User can apply filter with date and category.
+    - `{start/end}DatePick`: Set to true if user clicks date pick button on the filter. If true, this triggers datePicker to be shown. User can select date for filtering.
+    - `searchEvent(token, keyword, isFestival, startDate, endDate)`: If user clicks Enter Key in keyboard or Apply button on the filter, this function is triggered. Search events from server with `GET /api/post/keyword/{keyword}/festival/{is_festival}/date/{start_date}/{end_date}/`. The response is stored in `boardList` and displayed.
+    - `role`: If the user is Group user, the `role` is set to `Group` and Event Post Button is shown. If the user clicks this, the user is navigated to the Event Post Screen.
 
 ### 9. EventDetail
 
-Props:
-
-- `eventId`: A required prop representing the ID of the event to be displayed in the detail view. This ID is used to fetch event details from the server.
-
-States:
-
-- `eventDetails`: Initially null, to store the detailed information of the event.
-- `isLiked`: Initially false, to track whether the current user has liked this event.
-- `isFavorite`: Initially false, to track whether the current user has marked this event sas a favorite.
-- `likesCount`: Initially set to the initial number of likes for the event.
-- `favoritesCount`: Initially set to the initial number of favorites for the event.
-- `reportReason`: Initially an empty string to store the user's reason for reporting.
-- `isGroupUser`: Initially false, to determine whether the user is a group user.
-- `deleteConfirmation`: Initially false, to confirm the intent to delete the event.
-
-Details:
-
-- Displays detailed information about a specific event.
-- Provides options to like and favorite the event.
-- Group users have the ability to delete the event.
-Algorithms:
-
-- `onInit()`:
-    - Fetches event details from the `/board/list/{event_id}` API endpoint using the GET method, where `{event_id}` is the value of the `eventId` prop.
-    - Populates the `eventDetails` state with the fetched data.
-    - Checks whether the current user has liked and favorited the event and updates the `isLiked` and `isFavorite` states accordingly.
-    - Sets the `likesCount`, and `favoritesCount` states with the initial values from the fetched event data.
-    - Checks the user's role (student or group) and updates the `isGroupUser` state accordingly.
-- `onLikeToggle()`:
-    - Toggles the user's like status for the event.
-    - Sends a POST request to `/board/list/{event_id}/like` or `/board/list/{event_id}/unlike` based on the current `isLiked` state.
-    - Updates the `isLiked` state, increments or decrements the `likesCount` state accordingly.
-- `onFavoriteToggle()`:
-    - Toggles the user's favorite status for the event.
-    - Sends a POST request to `/board/list/{event_id}/favorite` or `/board/list/{event_id}/unfavorite` based on the current `isFavorite` state.
-    - Updates the `isFavorite` state.
-- `onReasonInputChange(input)`:
-    - Updates the `reportReason` state with the user's reason input for reporting.
-- `onDeleteConfirmation()`:
-    - Toggles the `deleteConfirmation` state to confirm the intent to delete the event.
-- `onDeleteEvent()`:
-    - Sends a DELETE request to API endpoint, e.g., `/board/list/{event_id}/delete`, to delete the event and all associated fields.
-    - Updates the UI to reflect the deletion and provides a confirmation message.
+- Props:
+    - `eventId`: The ID of the event to be displayed in the detail view.
+- States:
+    - `eventDetails`: Initially null, to store the detailed information of the event.
+    - `role`: Initially an empty string `""`. Set to "User" or "Group" when user logged in.
+- Details:
+    - Displays detailed information about the event.
+    - Provides options to like and favorite the event.
+    - The group user is not provided the above options.
+- Algorithms:
+    - `getBoardDetail(token, eventId)`: Get a detail information of the event with `GET /api/post/{post_id}`. The response is stored in `eventDetails` and displayed. With the user token, receive whether the user likes or marks as favorite to the event.
+    - `patch{Like/Favorite}(token, eventId)`: Patch the like/favorite to the event with `PATCH /api/post/{like/favorite}/{eventId}/`.
 
 ### 10. EventPosting
 
-- Props: None required initially.
+- Props: 
+    - `nickname`: Initially the user's nickname.
 - States:
-    - `eventName`: Initially an empty string to store the event name.
-    - `startDate`: Initially empty to represent the start date.
-    - `endDate`: Initially empty to represent the end date.
-    - `eventPlace`: Initially an empty string to store the event place.
-    - `eventOrganization`: Initially an empty string to store the event organization.
-    - `eventTime`: Initially an empty string to store the event time (in hours and minutes).
-    - `eventDetails`: Initially an empty string to store event details (up to 2000 characters).
-    - `eventPhoto`: Initially null to represent the attached event photo.
+    - `eventTitle`: Initially an empty string `""`.
+    - `eventOrganizer`: Fixed to `nickname`.
+    - `startDate`: Initially an empty string `""`.
+    - `endDate`: Initially an empty string `""`.
+    - `eventPlace`: Initially an empty string `""`.
+    - `eventTime`: Initially an empty string `""`.
+    - `eventCategory`: Initially `1`. 1 represents `'festival'`, 0 represents `academic`
+    - `eventContent`: Initially an empty string `""`.
+    - `imageUri`: Initially null.
+    - `startDatePick`: Initially false.
+    - `endDatePick`: Initially false.
+    - `exitConfirmDialog`: Initially false.
 - Details:
-    - Provides input fields for the user to enter the event's basic information, including:
-        - Event Name
+    - Provides input fields for the user to enter the event's information.
+        - Event Title
         - Start Date
         - End Date
         - Event Place
-        - Event Organization
-        - Event Time (in Hours and Minutes)
-        - Event Details (up to 2000 characters)
+        - Event Time
+        - Event Category
+        - Event Content
         - Attach Photo Button
-    - Users can attach a photo from their gallery by clicking the "Attach Photo" button.
-    - Users can fill in all the mandatory input fields.
-    - Users can click the "Post Event" button to post the event to the server.
-    - If any of the mandatory input fields are missing or empty when the user tries to post the event, display a warning message and prevent the event from being posted.
-    - After successfully posting the event, the user is redirected to the EventList Component to view the updated event list.
+    - User can attach a photo from their gallery by clicking the "Attach Photo" button. Also can cancel attaching a photo by clicking same button.
+    - User have to fill all the mandatory input fields(title, start date, place, time, category, content).
+    - User can click the "Post Event" button to post the event.
+    - If any of the mandatory input fields is missing when the user tries to post the event, display a warning message.
+    - After successfully posting the event, the user is navigated to the BoardEventList screen.
+    - User is protected from unexpected exit cases that causes losing all inputs user typed(i.e. click back button while typing), with warning dialog.
+
 - Algorithms:
-    - `onEventNameChange()`, `onStartDateChange()`, `onEndDateChange()`, `onEventPlaceChange()`, `onEventOrganizationChange()`, `onEventTimeChange()`, `onEventDetailsChange()`:
-        - Update the corresponding state based on user input in the input fields.
-    - `onAttachPhoto()`:
-        - Triggered when the user clicks the "Attach Photo" button.
-        - Allow the user to select and attach a photo from their gallery.
-        - Update the `eventPhoto` state with the selected photo.
-    - `onPostEventClick()`:
-        - Triggered when the user clicks the "Post Event" button.
-        - Validate that all mandatory input fields (Event Name, Start Date, End Date, Event Place, Event Organization) are not empty.
-        - If any of the mandatory input fields are empty, display a warning message and prevent the event from being posted.
-        - If all mandatory input fields are filled, create a request body based on the input data and send a POST request to the `/board/list/post` API endpoint to post the event.
-        - After a successful post, redirect the user to the List View Component to view the updated event list.
+    - `onValueChange()`: Set user input of `eventTitle`, `eventPlace`, `eventTime`, `eventContent` to value.
+    - `imageUri`: If false, user can attach a photo. If true, user can cancel attaching a photo.
+    - `getImage.launch("image/*")`: Triggered when the user clicks the "Attach Photo" button when `imageUri` is false. Allow the user to select and attach a photo from their gallery.
+    - `{start/end}DatePick`: Set to true if user clicks Date Pick button, then trigger DatePicker to be shown.
+    - `checkPostFormat(eventTitle, startDate, endDate, eventPlace, eventTime, eventContent)`: Check that props matches the regulation of posting  when user clicks Post butto. Posting is possible only after passing this.
+    - `buildRequestBody(token, imageUri, eventTitle, eventCategory, startDate, endDate, eventPlace, eventTime, eventContent)`: Convert props into RequestBody for server call after `checkPostFormat(...)` is passed.
+    - `postEvent(RequestBodys)`: Post the event with `POST /api/post/`.
+    - `exitConfirmDialog`: Set to true whenever user wants to exit the Post screen, then trigger warning dialog to be shown.
 
 ### 11. FavoriteEventList
 
