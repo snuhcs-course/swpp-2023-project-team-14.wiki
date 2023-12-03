@@ -359,7 +359,7 @@ update implementation details
 
 | URL | Method | Title |
 | --- | --- | --- |
-| base url = /api/ |  |  |
+| base url = /api |  |  |
 | 회원가입 |  |  |
 | /verify_snu_email | Post | 회원가입 → 인증코드 발송용 이메일 입력 |
 | /verify_code | Post | 인증코드 확인 |
@@ -367,41 +367,36 @@ update implementation details
 | /signup | Post | 회원가입 |
 | 로그인 |  |  |
 | /signin | Post | 로그인 |
+| 로그아웃 |  |  |
+| /find/logout | Post | 로그아웃 |
 | 비밀번호 찾기 |  |  |
 | /find/verify_email | Post | 비번찾기 → 인증코드 발송용 이메일 입력 |
-| /find/verify_code | Post | 인증코드 확인 |
+| /verify_code | Post | 인증코드 확인 |
 | /find/change_password | Post | 비밀번호 변경 |
 | 홈화면 |  |  |
-| /post/festival/1/date/{today_date}/{today_date}/ | Get | 오늘 예정된 행사 리스팅 |
-| /post/festival/0or1/date/{date}/{date} | Get | 날짜 & 카테고리 변경 |
+| /post/keyword/{keyword = ""}/festival/{is_festival}/date/{date}/{date} | Get | 오늘 예정된 행사 리스팅 |
 | /post/recommend/ | Get | 개인 맞춤 추천 |
-| /post/{post_id} | Get | 이벤트 상세 조회 |
 | 즐겨찾기 화면 |  |  |
-| /favorite | Get | 즐겨찾기한 이벤트 리스팅 |
+| /post/favorite | Get | 즐겨찾기한 이벤트 리스팅 |
 | 게시판 화면 |  |  |
-| /post/start_date/{start_date} | Get | 오늘 이후의 모든 이벤트 리스팅 |
 | /post/{post_id} | Get | 이벤트 상세 페이지 |
-| /post/keyword/{keyword}/ | Post | json으로 이벤트 검색 & 필터링 |
-| /post/like/<int:post_id> | Patch | 게시물 좋아요 |
-| /post/favorite/<int:post_id>/ | Patch | 게시물 즐겨찾기 |
+| /post/keyword/{keyword}/festival/{is_festival}/date/{start_date}/{end_date}/ | Post | 이벤트 검색 & 필터링 |
+| /post/like/{post_id}/ | Patch | 게시물 좋아요 |
+| /post/favorite/{post_id}/ | Patch | 게시물 즐겨찾기 |
 | /post/ | Post | 게시물 등록 |
-| 설정 화면 |  |  |
-| /setting/{user_id}/signout | Post | 로그아웃 |
-
 
 ## Testing Plan
 
 ### 1. Unit Testing & Integration Testing
 
-During each iteration, we will test the code with the following frameworks. We aim to achieve code coverage over 80%. 
+During each iteration, we will test the code with the following frameworks.
 
 - Kotlin: JUnit library
 - Django: Python unit test
-- Integration Testing: Espresso for UI testing on Android
 
-### 2. Acceptance Testing
+### 2. User Acceptance Test
 
-Please refer to the Requirements and Specifications document to see more details about each story.
+Please refer to the `Requirements and Specifications` document to see more details about each story.
 
 Story #1-1: Sign up as an individual user.
 
