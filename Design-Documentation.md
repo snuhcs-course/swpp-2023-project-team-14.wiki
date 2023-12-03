@@ -54,7 +54,8 @@ update implementation details
 
 ## Data Model
 
-![Screenshot 2023-12-03 at 11 14 32 PM](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/e325ddeb-cc06-40f3-8554-eecd0352eaa0)
+<img width="1136" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/121419152/fd74a4ec-968e-44bf-bce5-6f3840a4d658">
+
 
 # Implementation Details: Frontend Components
 
