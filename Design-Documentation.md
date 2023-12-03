@@ -17,6 +17,10 @@ Delete settings feature.
 **Rev. 2023/11/19 17:31 ver 1.3 (By Jun-Young Lee)**.      
 Modify urls for backend api. 
 
+**Rev. 2023/12/03 17:03 ver 1.4 (By SeongJun Jo)**.
+update class diagrams
+update implementation details      
+
 # Members
 
 안유리, 윤동현, 이성민, 이준영, 조성준
@@ -55,7 +59,7 @@ Modify urls for backend api.
 
 # Implementation Details: Frontend Components
 
-### 1. Signin (first page)
+### 1. Login (first page)
 
 - Props
     - None
@@ -63,19 +67,18 @@ Modify urls for backend api.
     - `email`: Initially null.
     - `password`: Initially null.
 - Details
-    - After mounting, `onInit()` is called.
     - This component displays a login form. It contains:
-        - Email input, tied to callbacks `onEmailInputChanged()`.
-        - Password input, tied to callbacks `onPasswordInputChanged()`.
-        - Signin button
-    - On clicking signin button, `onSigninClicked()` is called.
-    - On clicking signup button, the user is redirected by **pushing history** to `/signup`.
-    - On clicking forgotpassword button, the user is redirected to `/find`.
+        - Email input
+        - Password input
+        - Find Password button
+        - Signup button
+        - Login button
+    - On clicking Login button, `login()` is called.
+    - On clicking Signup button, `navigate()` is called and the user is navigated to `signup type screen`.
+    - On clicking forgotpassword button, `navigate()` is called and the user is redirected to `find password screen`.
 - Algorithms
-    - `onInit()`: If the user is already logged-in, the user is redirected by **pushing history** to `/home/event`
-    - `onEmailInputChanged()`: Set `email` state as input.
-    - `onPasswordInputChanged()`: Set `password` state as input.
-    - `onSigninClicked()`: Send request `PUT /api/signin` with JSON body; its `email` field is the argument `email`, and its `password` field is the argument `password`.
+    - `onValueChage()`: Set user input of `email` and `password` as value.
+    - `login()`: Send request `POST /api/signin` with JSON body; its `email` field is the argument `email`, and its `password` field is the argument `password`.
 
 ### 2. Signup
 
@@ -83,36 +86,50 @@ Modify urls for backend api.
     - None
 - States
     - `email`: Initially an empty string (`''`).
-    - `code`: Initially null.
+    - `code`: Initially an empty string (`''`).
     - `password`: Initially an empty string (`''`).
+    - `passwordCheck`: Initially an empty string (`''`).
     - `nickname`: Initially an empty string (`''`).
     - `department`: Initially an empty string (`''`).
     - `class`: Initially an empty string (`''`).
-    - `interest`: Initially an empty string (`''`).
+    - `interest`: Initially an empty list of string (`[]`).
+    - `agree`: Initially false.
 - Details
-    - After mounting, `onInit()` is called.
-    - This component displays a signup form. It contains:
-        - Email input, tied to callbacks `onEmailInputChanged()`.
-        - Code input, tied to callbacks `onCodeInputChanged()`.
-        - Password input, tied to callbacks `onPasswordInputChanged()`.
-        - Nickname input, tied to callbacks `onNicknameChanged()`.
-        - Department input, tied to callbacks `onDepartmentChanged()`.
-        - Class input, tied to callbacks `onClassChanged()`.
-        - Interest input, tied to callbacks `onInterestChanged()`.
-    - Signup button
-    - On clicking signup button, `onSignupClicked()` is called, and the user is redirected by **pushing history** to `/signin`.
+    - This component is devided into several screens. Each screen displays a certain signup form. Each contains:
+        - Email Verification Screen
+            - Email input
+            - Code Send button
+            - Code input
+            - Next button
+        - Password Set Screen
+            - Password input
+            - PasswordCheck input
+            - Next button
+        - User Information Screen
+            - Nickname input
+            - Nickname Check button
+            - Department input
+            - Class input
+            - Interest input
+            - Next button
+        - Terms and Policy Screen
+            - Agree buttons
+            - Signup button
+        - Signup Complete Screen
+            - Back to Login Screen button
+    - On clicking Code Send button, `signupEmailVerify()` is called and verification code is sent to user's email.
+    - On clicking Next button on each screen, `navigate()` is called and user is navigated to next screen.
+    - On clicking Next button on email verification screen, `loginCodeVerify()` is called before `navigate()`, and verifiy that user's email is right SNU email.
+    - On clicking Nickname Check button on User Information screen, `checkNickName()` is called and check there is no same nickname on server.
+    - On clicking signup button, `signupRegister()` and `navigate()` is called, and the user is navigated to Signup Complete Screen.
+    - On clicking Back to Login Screen button, `navigate()` and `popUpTo()` is called, the user is navigated to Login Screen and cannot go back to previous Signup process.
 - Algorithms
-    - `onInit()`: If the user is already logged-in, the user is redirected by **pushing history** to `/home/event`
-    - `onEmailInputChanged()`: Set `email` state as input.
-    - `onVerifyEmailClicked()`: Send request `POST /api/signup/verify_email` with JSON body; its `email` field is the argument `email`.
-    - `onVerifyCodeClicked()`: Send request `POST /api/signup/verify_code` with JSON body; its `code` field is the argument `code`.
-    - `onPasswordInputChanged()`: Set `password` state as input.
-    - `onNicknameInputChanged()`: Set `nickname` state as input.
-    - `onDepartmentChanged()`: Set `department` state as input.
-    - `onClassChanged()`: Set `class` state as input.
-    - `onInterestChanged()`: Set `interest` state as input.
-    - `onTermsClicked()`: Redirect to Terms page.
-    - `onSigninClicked()`: Send request `PUT /api/signin` with JSON body; its `email` field is the argument `email`, and its `password` field is the argument `password`, and so on.
+    - `onValueChange()`: Set user input of `email`, `code`, `password`,`password check`, `nickname` as value.
+    - `signupEmailVerify()`: Send request `POST /api/verify_snu_email` with JSON body; its `email` field is the argument `email`.
+    - `loginCodeVerify()`: Send request `POST /api/verify_code` with JSON body; its `email` field is the argument `email` and its `code` field is the argument `code`.
+    - `navigate()`: Navigate to next screen.
+    - `popUpTo()`: Clear back stack before navigation.
+    - `signupRegister()`: Send request `POST /api/signup` with JSON body; its `email` field is the argument `email`, and its `password` field is the argument `password`, and so on with `nickname`, `department`, `class`, `interest`. The `role` is set to `User` by default(`Group` user's signup process is separated).
 
 ### 3. ResetPassword
 
