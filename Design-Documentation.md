@@ -47,9 +47,9 @@ update implementation details
 
 ## Backend Class Diagrams
 
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/43c879e8-146b-464a-9c3b-74fc7d569114)
 
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/e61a8217-93f1-41cf-9547-e3aeed6599e4)
+
+
 
 ## Data Model
 
