@@ -27,8 +27,7 @@ update implementation details
 
 # System Architecture
 
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/121419152/98028d6c-e619-40a9-929f-ac89eacd185b)
-
+![Screenshot 2023-12-03 at 10 22 58 PM](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/6218d216-3448-4f06-a446-7d68ba9bcfce)
 
 # Class Diagrams and Data Model
 
