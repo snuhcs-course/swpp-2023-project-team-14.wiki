@@ -17,7 +17,7 @@ Delete settings feature.
 **Rev. 2023/11/19 17:31 ver 1.3 (By Jun-Young Lee)**.      
 Modify urls for backend api. 
 
-**Rev. 2023/12/03 17:03 ver 1.4 (By SeongJun Jo)**.
+**Rev. 2023/12/03 17:03 ver 1.4 (By SeongJun Jo)**.      
 update class diagrams
 update implementation details      
 
@@ -306,72 +306,54 @@ update implementation details
 ### 11. FavoriteEventList
 
 - Props:
-    - **`userId`**: The ID of the user for whom favorite events are to be displayed.
+    - `userToken`: The token of the user whose favorite events are to be displayed.
 - States:
-    - **`favoriteEvents`**: Initially an empty array to store favorite event data for the user.
+    - `favoriteBoardList`: Initially an empty list `[]`.
 - Details:
-    - Displays a list of favorite events for a given user.
-    - Allows users to click on an event to view its details.
-    - If the user is a group user, a "Post Event" button is visible to allow group users to create events and be redirected to the Event Posting Page.
+    - Displays a list of favorite events for a user.
+    - Allows users to click on an event to view its details (same way as BoardEventList).
+    - Group user is not supported this implementation because group user cannot mark favorite to any event.
 - Algorithms:
-    - **`onInit(userId)`**: Fetches a list of favorite events for the specified user from the **`/board/favorite/{user_id}`** endpoint using the GET method and stores them in the **`favoriteEvents`** state.
-    - Includes functions for handling user interactions such as liking an event, marking it as a favorite and reporting the event.
+    - `getFavoriteBoardList(userToken)`: Get a list of favorite events for the user with `Get /api/post/favorite`. The reponse is stored in `favoriteBoardList` and displayed.
 
 ### 12. TermsOfUse
 
 - Props:
-    - None required initially.
+    - None.
 - Details:
-    - Displays the terms of use for the application.
+    - Displays the terms of use for the application on Terms and Policy Screen.
 
 ### 13. PrivacyPolicy
 
 - Props:
-    - None required initially.
+    - None.
 - Details:
-    - Displays the privacy policy for the application.
+    - Displays the privacy policy for the application on Terms and Policy Screen.
 
-### 14. ChangePassword
+### 14. Logout
 
-- Props:
-    - None required initially.
+- Props:   
+    - `userToken`: The token of the user whose favorite events are to be displayed.
 - States:
-    - `CurrentPassword`: Initially an empty string to store the input for authentication
-    - `NewPassword`: Initially an empty string to store the input for changing password.
-    - `NewPasswordCheck`: Initially an empty string to store the input and double-check the `NewPassword`
+    - `isLogoutModal`: Initially false.
+    - `isLogoutClicked`: Initially false.
 - Details:
-    - `CurrentPassword` is filled by user and POST to server for authenticate. If authentication is passed, the `NewPassword` POST to server for changing the password to new one. Before that, `NewPasswordCheck` is compared with `NewPassword`, and if those are different, the changing is denied.
+    - Logout dialog appears when the user click the logout button. If user clicks yes button, the user is logged out and sent to the Login screen.
 - Algorithms:
-    - `onInit()` : Initially reset the textfield of three states.
-    - `onCurrentPasswordInputChanged()` : Set `CurrentPassword` as input.
-    - `onNewPasswordInputChanged()`: Set `NewPassword` as input.
-    - `onNewPasswordCheckInputChanged()`: Set `NewPasswordCheck` as input.
-    - `onCheckNewPassword()` : Compare `NewPassword` to `NewPasswordCheck` and return true if same, else false.
-    - `onSummit()` : By `POST /setting/{user_id}/account/change_password`, `CurrentPassword` and `NewPassword` are sent to server. If `CurrentPassword` is correct, the password will be changed into `NewPassword` with toast, else error toast appears on the screen.
+    - `isLogoutModal`: Set to true if user clicks logout button, then trigger Logout dialog to be shown.
+    - `isLogoutClicked`: Set to true if user clicks yes button on logout button, then trigger `logout(...)` function.
+    - `logout(userToken)`: Send logout request to server with `POST /api/logout`.
+    - `resetUserData()`: After logout, reset user data saved in application.
+    - `navigate()`: After logout, user is navigated to Login screen.
+    - `popUpTo()`: After logout, clear all back stack to ensure user cannot navigate back into the app.
 
-### 15. SignOut
+### 15. ChangePassword
 
-- Props:
-    - None required initially.
-- States:
-    - None initially.
-- Details:
-    - SignOut modal appears when the user click the log-out button, and the modal shows two options; Yes & No. If user clicks yes, the user is logged out and sent to the sign-in screen. Else, the modal is closed and nothing happens.
-- Algorithms:
-    - `onSignOut()` : With `POST /setting/{user_id}/signout`, the user’s log-in state is reversed and the user is sent to the sign-in screen with initial state.
-    - `onCancel()` : Close the modal and nothing happens.
+- This implementation is not supported. If user wants to change the password, `3. ResetPassword` is alternarive way.
 
 ### 16. WithDraw
 
-- Props:
-    - None required initially.
-- States:
-    - `CheckWithdrawText` : Initially an empty string with placehold of certain word, to store the input of the user who really wants to withdraw.
-- Details:
-    - When the user wants to withdraw, notice the terms of withdraw and the user have to fill the textfield with the certain word ‘탈퇴하기’ for double-check the user’s will. If the word is incorrect, the withdraw button stays unclickable and else, the button turns into clickable and the user withdraws when click the button.
-- Algorithms:
-    - `onCheckWithdrawTextChanged()` : Set `CheckWithdrawText` as input.
-    - `onWithDraw()` : With `POST /setting/{user_id}/account/withdraw`, the user’s information stored in server deleted, and the user is sent to the sign-in screen with initial state.
+- This implementation is not supported. If user wants to change the password, `3. ResetPassword` is alternarive way.
 
 ## Implementation Details: Backend API
 
