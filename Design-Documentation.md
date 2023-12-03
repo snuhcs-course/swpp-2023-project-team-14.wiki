@@ -17,7 +17,8 @@ Delete settings feature.
 **Rev. 2023/11/19 17:31 ver 1.3 (By Jun-Young Lee)**.      
 Modify urls for backend api. 
 
-**Rev. 2023/12/03 22:24 ver 1.4 (By SeongJun Jo)**.      
+**Rev. 2023/12/03 22:24 ver 1.4 (By SeongJun Jo)**.   
+update system architecture   
 update class diagrams    
 update implementation details      
 
