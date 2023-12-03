@@ -10,9 +10,11 @@ change User Interface Requirements.
 delete the User Story: Settings.    
 delete all components envolving comments or reporting.    
 modify the filters being applied in event list view.     
-**Rev. 2023/11/19 18:20 ver 1.2(By Jun-Young Lee)**.  
+**Rev. 2023/11/19 18:20 ver 1.3(By Jun-Young Lee)**.  
 Update wireframe related to posting and filtering in list view. 
-
+**Rev. 2023/12/03 21:20 ver 1.4(By Seongjun Jo)**.  
+update User Interface Requirements to the latest version.    
+update Functional Requirements to the latest version.    
 
 # Members
 
@@ -734,10 +736,10 @@ The scenario for pressing the like button on an event is similar, but instead of
 
 ## User Interface Requirements
 
-<img width="1200" alt="home1" src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/61579082/913d5b1e-d56b-4087-b0b4-38c26be9958d">
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/c5c42fa6-c6e4-4fd5-915b-24e2b0860060)
 
-<img width="1300" alt="board_all" src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/61579082/fa40d192-7cb4-408e-81b1-25f7cc3904d3">
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/e690bf87-c1fc-4800-b0cd-eae709fbdea1)
 
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/0b0f3c89-7691-4115-aff4-ba6e52d04149)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/e58da8f9-8ab0-4bf7-9a5f-6e99a104488e)
 
-<img width="1200" alt="settings" src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/61579082/26353b67-1164-4a24-8bf7-9629c359b16d">
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/c73f49d2-92a6-4895-8a6b-3496d52cf737)
