@@ -484,7 +484,7 @@ There is at least one event in event list |
 | Trigger | User enters search word in search bar. |
 | Main success scenario | 1. User enters into list view page with certain filter options.<br/>2. User writes down search words into the search bar.<br/>3. User is redirected to a list view page that holds events that contains the search word in either their titles or descriptions.<br/>4. Among the selected events, the event with most like appear at top. |
 | Extensions (error scenarios) | 1. User inputs search word that is too long(>50) or too short (<2).<br/>1.1 User is warned with a message that user can only search for under 51 letters and over 1 letter.<br/>2. User types invalid search keywords such as emojis and only whitespaces.<br/>2.1. User is warned with a message that special keys and strings consisted of only whitespaces are invalid.<br/>3. User inputs search word that is not contained in any of the events.<br/>3.1 User is redirected to a empty list view page with a message “No such Events.” |
-| Variations (alternative scenarios) | 1. Blank spaces are allowed, but we view the entire events(filter not applied). |
+| Variations (alternative scenarios) | - |
 
 ## Story **#3-4: Viewing Events in Detail**
 
