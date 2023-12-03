@@ -580,7 +580,7 @@ There is at least one event in event list |
 | Failure end | Event description is not displayed, likes and favorites are not updated. |
 | Trigger | User clicks the specific event. |
 | Main success scenario | 1. User enters into list view page with certain filter options or search words.<br/>2. User clicks the event of interest and is redirected to the detail view of the event.<br/>3. The detail page shows the title, post date, post owner, post category('academic' and 'festival'), content section, TP of events, like button.|
-| Extensions (error scenarios) | 1. Post is erased at the time when the user clicks.<br/>1.1 The user is redirected to “Post is Deleted, Try again” page |
+| Extensions (error scenarios) | |
 | Variations (alternative scenarios) | 1. User presses like or favorite. |
 
 ## Story **#3-5: Press Likes, Favorites in Detailed View**
