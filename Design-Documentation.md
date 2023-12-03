@@ -78,7 +78,7 @@ update implementation details
     - On clicking forgotpassword button, `navigate()` is called and the user is redirected to `find password screen`.
 - Algorithms
     - `onValueChage()`: Set user input of `email` and `password` as value.
-    - `login()`: Send request `POST /api/signin` with JSON body; its `email` field is the argument `email`, and its `password` field is the argument `password`.
+    - `login(email, password)`: Send request `POST /api/signin` with JSON body; its `email` field is the argument `email`, and its `password` field is the argument `password`.
 
 ### 2. Signup
 
@@ -124,12 +124,12 @@ update implementation details
     - On clicking signup button, `signupRegister()` and `navigate()` is called, and the user is navigated to Signup Complete Screen.
     - On clicking Back to Login Screen button, `navigate()` and `popUpTo()` is called, the user is navigated to Login Screen and cannot go back to previous Signup process.
 - Algorithms
-    - `onValueChange()`: Set user input of `email`, `code`, `password`,`password check`, `nickname` as value.
-    - `signupEmailVerify()`: Send request `POST /api/verify_snu_email` with JSON body; its `email` field is the argument `email`.
-    - `loginCodeVerify()`: Send request `POST /api/verify_code` with JSON body; its `email` field is the argument `email` and its `code` field is the argument `code`.
+    - `onValueChange()`: Set user input of `email`, `code`, `password`, `password check`, `nickname` as value.
+    - `signupEmailVerify(email)`: Send request `POST /api/verify_snu_email` with JSON body; its `email` field is the argument `email`.
+    - `loginCodeVerify(email, code)`: Send request `POST /api/verify_code` with JSON body; its `email` field is the argument `email` and its `code` field is the argument `code`.
     - `navigate()`: Navigate to next screen.
     - `popUpTo()`: Clear back stack before navigation.
-    - `signupRegister()`: Send request `POST /api/signup` with JSON body; its `email` field is the argument `email`, and its `password` field is the argument `password`, and so on with `nickname`, `department`, `class`, `interest`. The `role` is set to `User` by default(`Group` user's signup process is separated).
+    - `signupRegister(email, password, nickname, department, class, interest, role)`: Send request `POST /api/signup` with JSON body; its `email` field is the argument `email`, and its `password` field is the argument `password`, and so on with `nickname`, `department`, `class`, `interest`. The `role` is set to `User` by default(`Group` user's signup process is separated).
 
 ### 3. ResetPassword
 
@@ -137,84 +137,90 @@ update implementation details
     - None
 - States
     - `email`: Initially an empty string (`''`).
-    - `code`: Initially null.
+    - `code`: Initially an empty string (`''`).
     - `password`: Initially an empty string (`''`).
+    - `password check`: Initially an empty string (`''`).
 - Details
-    - After mounting, `onInit()` is called.
-    - This component displays a signup form. It contains:
-        - Email input, tied to callbacks `onEmailInputChanged()`.
-        - Code input, tied to callbacks `onCodeInputChanged()`.
-    - changePassword button
-    - On clicking changePassword button, `onChangePasswordClicked()` is called, and the user is redirected by **pushing history** to `/`.
+    - This component is devided into several screens. Each screen displays a certain signup form. Each contains:
+        - Email Verification Screen
+            - Email input
+            - Code Send button
+            - Code input
+            - Next button
+        - Password Set Screen
+            - Password input
+            - PasswordCheck input
+            - Chage Password button
+        - Password Change Complete Screen
+            - Back to Login Screen button
+    - On clicking Code Send button, `findEmailVerify()` is called and verification code is sent to user's email.
+    - On clicking Next button on each screen, `navigate()` is called and user is navigated to next screen.
+    - On clicking Next button on email verification screen, `loginCodeVerify()` is called before `navigate()`, and verifiy that user's email is right SNU email.
+    - On clicking Change Password button, `findChangePassword()` is called and the user's password is changed into new one.
+    - On clicking Back to Login Screen button, `navigate()` and `popUpTo()` is called, the user is navigated to Login Screen and cannot go back to previous Signup process.
 - Algorithms
-    - `onInit()`: If the user is already logged-in, the user is redirected by **pushing history** to `/home/event`
-    - `onEmailInputChanged()`: Set `email` state as input.
-    - `onVerifyEmailClicked()`: Send request `POST /api/find/verify_email` with JSON body; its `email` field is the argument `email`.
-    - `onVerifyCodeClicked()`: Send request `POST /api/find/verify_code` with JSON body; its `code` field is the argument `code`.
-    - `onPasswordInputChanged()`: Set `password` state as input.
-    - `onChangePasswordClicked()`: Send request  `POST /api/change_password` with JSON body;  its `password` field is the argument `password.`
+    - `onValueChange()`: Set user input of `email`, `code`, `password`, `password check` as value.
+    - `findEmailVerify(email)`: Send request `POST /api/find/verify_email` with JSON body; its `email` field is the argument `email`.
+    - `loginCodeVerify(email, code)`: Send request `POST /api/verify_code` with JSON body; its `email` field is the argument `email` and its `code` field is the argument `code`.
+    - `findChangePassword(email, newPassword, newPasswordAgain)`: Send request  `POST /api/find/change_password` with JSON body;  its `email` field is the argument `email` and its `newPassword` field is the argument `password` and its `newPasswordAgain` field is the argument `password check`.
 
 ### 4. Calendar
 
 - Props
     - None
 - States
-    - `date` : The specific date like “2023-05-03”. Initially an empty string ````.
+    - `date` : The specific date like `2023년 05월 03일`. Initially an empty string `""`.
+    - `datePick` : Initially an false.
 - Details
-    - After composing, `onInit()` is called.
-    - This component shows the month-date-day and is initially focused on today. The user can change the date.
-    - Clicking the date item calls `onDateClick()`
-    - Clicking the calendar icon calls `onCalendarClick()`
+    - This component shows the `yyyy년 MM월 dd일` and is initially focused on today. The user can change the date.
+    - Clicking the calendar icon sets `datePick` to true
+    - Clicking the Confirm Button calls `onClick()`
 - Algorithms
-    - `onInit()` : Get date information from device.
-    - `onDateClick()` : Set the `date` state as selected date and request `GET /home/event/filter?category={category}&date={date}` to fetch the event data.
-    - `onCalendarClick()` : Open the datepicker modal of android device. The process of changing date is same as `onDateClick()`
+    - `datePick` : If true, open the datepicker dialog of android device.
+    - `onClick()` : Set the `date` value as selected date. In home screen, send request `GET /api/post/keyword/{keyword}/festival/{is_festival}/date/{date}/{date}` to get the event data. In board screen, update date value with ViewModel.
 
-### 5**. EventItemList**
+### 5. HomeEventList
 
-- **Props:**
-    - `date`: The date for which events are to be displayed.
-- **States:**
-    - `events`: Initially an empty array to store event data for the specified date.
-    - `selectedEventId`: Initially null to represent the ID of the selected event.
-- **Details:**
+- Props:
+    - `eventItemList`: The list of the event which is to be displayed.
+- States:
+    - `showEventCardPopup`: Initially false.
+    - `selectedEvent`: Initially null.
+- Details:
     - Displays a list of events for a particular day with event details.
     - Allows users to click on an event to view its details.
-    - If the user is a group user, a "Post Event" button is visible to allow group users to create events and be redirected to the Event Posting Page.
-    - Clicking on an event will trigger the `onEventClick()` function to set the `selectedEventId`, and the user will be redirected to the Event Detail Page.
-- **Algorithms:**
-    - `onInit(date)`: Fetches a list of events for the specified date from the `/board/list/{date}` endpoint using the GET method and stores them in the `events` state.
-    - `onEventClick(eventId)`: Triggered when a user clicks on an event. Sets the `selectedEventId` state to the ID of the clicked event and redirects the user to the Event Detail Page using the `/board/list/{event_id}` API endpoint, where `{event_id}` is the `selectedEventId`.
-    - `onPostEventClick()`: Triggered when a group user clicks the "Post Event" button. Redirects the user to the Event Posting Page.
+    - Clicking on an event triggers `showEventCardPopup` to be true and `selectedEvent` to be that event clicked. The dialog showing `selectedEvent`'s information appears.
+- Algorithms:
+    - `getEventByDate(keyword, isFestival, date)`: Get a list of events for the specified date with `Get /api/post/keyword/{keyword}/festival/{is_festival}/date/{date}/{date}`. The `eventItemList` is set to the response. Initially, the `keyword` is an empty string `""`, `isFestival` is `0`, `date` is `{today}`.
+    - `showEventCardPopup`: Set to true when a user clicks on an event. Triggers the dialog to be shown
+    - `selectedEvent`: Set to the event clicked by user. Contains the event's information.
 
-### 6**. EventItemDetail**
+### 6. HomeEventDetail
 
 - Props:
-    - `eventId`: The ID of the event to be displayed.
+    - `selectedEvent`: The information the event to be displayed.
 - States:
-    - `eventDetails`: Initially an empty object to store detailed information about the event.
+    - `showEventCardPopup`: Initially true.
 - Details:
-    - Displays detailed information about a single event, including its description and photo.
-    - Provides options for users to like the event, mark it as a favorite.
+    - Displays detailed information about a single event, including its description(title, place, duration etc.).
 - Algorithms:
-    - `onInit(eventId)`: Fetches detailed information about the specified event from the `/board/list/{event_id}` endpoint using the GET method and stores it in the `eventDetails` state.
-    - Includes functions for handling user interactions such as liking the event, marking it as a favorite, and reporting the event.
+    - Takes a props and displays it. If user clickes Close button, `showEventCardPopup` is set to false and the dialog showing this is closed.
 
-### 7**. RecommendEvent**
+### 7. RecommendEvent
 
 - Props:
-    - `userId`: The ID of the user for whom recommendations are to be displayed.
-- **States:**
-    - `recommendedEvents`: Initially an empty array to store recommended event data for the user.
+    - `userToken`: The token of the user whose recommendations are to be displayed.
+- States:
+    - `recommendationList`: Initially an empty array. Stores event list recommended for the user.
+    - `showDialog`: Initially false.
 - Details:
-    - Displays a list of recommended events for a given user.
-    - Allows users to click on an event to view its details.
-    - If the user is a group user, a "Post Event" button is visible to allow group users to create events and be redirected to the Event Posting Page.
+    - Dialog displays a list of recommended events for a given user.
+    - If the user is a group user, the recommendation is not supported and the instruction text is shown.
 - Algorithms:
-    - `onInit(userId)`: Fetches a list of recommended events for the specified user from the `/board/recommend/{user_id}` endpoint using the GET method and stores them in the `recommendedEvents` state.
-    - Includes functions for handling user interactions such as liking an event, marking it as a favorite and reporting the event.
+    - `showDialog` is set to true if user clickes Recommended Event button. Then it triggers to show the dialog of recommendation and calls `getRecommendationList(userToken)`.
+    - `getRecommendationList(userToken)`: Gets a list of recommended events for the specified user with `GET /api/post/recommend`. The response is stored in the `recommendationList`.
 
-### 8. EventList
+### 8. BoardEventList
 
 - Props: None required initially.
 - States:
@@ -358,7 +364,7 @@ Algorithms:
     - **`onInit(userId)`**: Fetches a list of favorite events for the specified user from the **`/board/favorite/{user_id}`** endpoint using the GET method and stores them in the **`favoriteEvents`** state.
     - Includes functions for handling user interactions such as liking an event, marking it as a favorite and reporting the event.
 
-### 12**. TermsOfUse**
+### 12. TermsOfUse
 
 - Props:
     - None required initially.
