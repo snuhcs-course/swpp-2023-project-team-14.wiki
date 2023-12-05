@@ -19,8 +19,11 @@ Modify urls for backend api.
 
 **Rev. 2023/12/03 23:38 ver 1.4 (By SeongJun Jo)**.   
 update system architecture   
-update class diagrams    
+update backend class diagrams    
 update implementation details      
+
+**Rev. 2023/12/05 21:45 ver 1.5 (By SeongJun Jo)**.   
+update frontend class diagrams    
 
 # Members
 
@@ -34,11 +37,7 @@ update implementation details
 
 ## Frontend Class Diagrams
 
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/5df1c76a-5ad3-4e21-84c4-663a85831aef)
-
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/6f7a0707-0381-4c89-b14c-0988d4037153)
-
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/5b314bd1-d2f0-4f8b-b66c-99e6d17de5e6)
+![Class Diagram-Frontend drawio](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/426c1568-fb6b-426b-8d86-a66888f1c611)
 
 ## Backend Class Diagrams
 
