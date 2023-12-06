@@ -41,7 +41,7 @@ update frontend class diagrams
 
 ## Backend Class Diagrams
 
-![Screenshot 2023-12-03 at 10 59 46 PM](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/d6e23f87-3329-44cf-a470-2eacb8cd31ab)
+![Screenshot 2023-12-06 at 5 43 01 PM](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/151ca5c5-4a69-4a82-b545-c3551ec463a1)
 
 ![Screenshot 2023-12-03 at 10 59 57 PM](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/7e348936-5edd-4c6e-be49-748c17e5b697)
 
