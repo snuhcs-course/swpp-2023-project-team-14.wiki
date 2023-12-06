@@ -25,6 +25,9 @@ update implementation details
 **Rev. 2023/12/05 21:45 ver 1.5 (By SeongJun Jo)**.   
 update frontend class diagrams    
 
+**Rev. 2023/12/06 20:21 ver 1.6 (By SeongJun Jo)**.   
+minor update frontend class diagrams    
+
 # Members
 
 안유리, 윤동현, 이성민, 이준영, 조성준
@@ -37,7 +40,7 @@ update frontend class diagrams
 
 ## Frontend Class Diagrams
 
-![Class Diagram-Frontend drawio](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/426c1568-fb6b-426b-8d86-a66888f1c611)
+![Class Diagram Frontend](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/831ca63c-57c0-409a-97fe-c8650ccb9725)
 
 ## Backend Class Diagrams
 
