@@ -31,7 +31,7 @@ update frontend class diagrams
 
 # System Architecture
 
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/6ebadd07-49b7-4807-9654-81072bafb45f)
+![Screenshot 2023-12-06 at 5 51 27 PM](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/69232608/e98c4968-1989-48cc-803c-515e1dab8b6a)
 
 # Class Diagrams and Data Model
 
