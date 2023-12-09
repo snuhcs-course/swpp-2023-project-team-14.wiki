@@ -20,6 +20,9 @@ Update wireframe related to posting and filtering in list view.
 update User Interface Requirements to the latest version.    
 update Functional Requirements to the latest version.    
 
+**Rev. 2023/12/10 06:06 ver 1.5(By Seongjun Jo)**.  
+update Competitive Landscape.      
+
 # Members
 
 안유리, 윤동현, 이성민, 이준영, 조성준
@@ -39,14 +42,14 @@ Event organizers who would like to promote new events.
 Currently, numerous SNU events, including seminars, student-organized social gatherings, and academic activities are scattered across various platforms and primarily presented in a list format. For example, most seminars and academic events find their place on departmental websites and are disseminated via email notifications, while student-hosted events are primarily promoted through KakaoTalk chat rooms and Everytime event boards. The absence of a unified platform that visually aggregates this information poses challenges for students in effectively discovering events aligned with their interests. Thus, there is a pressing need for a centralized event platform.
 The subsequent table provides a comparison of “Haengsha” and its rival services, highlighting their respective features.
 
-| Service Name | Platform | Coverage | Presentation | Duration | Scope |
-| --- | --- | --- | --- | --- | --- |
-| KakaoTalk Group Chat | Mobile/Web | Department-specific | List | Indefinite | Student Council Events / Department-specific Events / Major Schoolwide Events |
-| Everytime | Mobile/Web | All registered SNU students | List | Indefinite | Student Council Events / Student-organized Events / Major Schoolwide Events |
-| Departmental Websites | Web | Department-specific | List | Indefinite | Department-specific Events / Major Schoolwide Events |
-| Email | Mobile/Web | All SNU students | List | Indefinite | Major Schoolwide Events / Department-specific Events / All Internal Academic Seminars / Academic Events |
-| Student Council Calendar | Web | Club Organizers | Calendar | Only during recruitment period | Student-organized Events |
-| Haengsha | Mobile | All registered SNU students | List & Calendar | One Year | Student-organized Events / Major Schoolwide Events / Department-specific Events / All Internal Academic Seminars / Academic Events |
+| Service Name | Platform | Coverage | Presentation | Duration | Scope | **Personal Recommendation** |
+| --- | --- | --- | --- | --- | --- | --- |
+| KakaoTalk Group Chat | Mobile/Web | Department-specific | List | Indefinite | Student Council Events / Department-specific Events / Major Schoolwide Events | <p align="center"> X </p> |
+| Everytime | Mobile/Web | All registered SNU students | List | Indefinite | Student Council Events / Student-organized Events / Major Schoolwide Events | <p align="center"> X </p> |
+| Departmental Websites | Web | Department-specific | List | Indefinite | Department-specific Events / Major Schoolwide Events | <p align="center"> X </p> |
+| Email | Mobile/Web | All SNU students | List | Indefinite | Major Schoolwide Events / Department-specific Events / All Internal Academic Seminars / Academic Events | <p align="center"> X </p> |
+| Student Council Calendar | Web | Club Organizers | Calendar | Only during recruitment period | Student-organized Events | <p align="center"> X </p> |
+| Haengsha | Mobile | All registered SNU students | List & Calendar | One Year | Student-organized Events / Major Schoolwide Events / Department-specific Events / All Internal Academic Seminars / Academic Events | <p align="center"> **O** </p> |
 
 # Functional Requirements
 
