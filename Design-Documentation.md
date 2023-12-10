@@ -1,5 +1,5 @@
 # Design Documentation
-**Rev. 2023/10/08 17:25 ver 1.0 (By Songmin Lee)**   
+**Rev. 2023/10/08 ver 1.0 (By Songmin Lee)**   
 Initial Creation.  
 
 **Rev. 2023/11/05 ver 1.1 (By Donghyun Yun)**.      
