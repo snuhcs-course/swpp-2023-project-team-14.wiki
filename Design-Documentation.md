@@ -23,13 +23,13 @@ update implementation details
 
 **Rev. 2023/12/05 ver 1.5 (By SeongJun Jo)**.   
 update frontend class diagrams    
+    
+**Rev. 2023/12/06 ver 1.6 (By SeongJun Jo)**.   
+minor update frontend class diagrams 
 
 **Rev. 2023/12/06 ver 1.6 (By Songmin Lee)**.   
 update system architecture   
-minor modification to backend class diagrams
-    
-**Rev. 2023/12/06 ver 1.7 (By SeongJun Jo)**.   
-minor update frontend class diagrams    
+minor modification to backend class diagrams   
 
 **Rev. 2023/12/10 ver 1.8 (By SeongJun Jo)**.   
 update frontend testing plan    
