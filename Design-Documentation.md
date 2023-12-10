@@ -28,6 +28,9 @@ update frontend class diagrams
 **Rev. 2023/12/06 20:21 ver 1.6 (By SeongJun Jo)**.   
 minor update frontend class diagrams    
 
+**Rev. 2023/12/10 19:05 ver 1.7 (By SeongJun Jo)**.   
+update frontend testing plan    
+
 # Members
 
 안유리, 윤동현, 이성민, 이준영, 조성준
@@ -390,9 +393,20 @@ During each iteration, we will test the code with the following frameworks.
 - Kotlin: JUnit library
 - Django: Python unit test
 
+### Frontend
+
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/beb8c270-ee3c-41b5-b9ef-4615a0a65d76" width="700" height="600"/>
+
+- Unit test: We aim to achieve 70% ~ 80% coverage for all classes we can test
+
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/abb68249-a4d5-4296-aa10-856301daa683" width="800" height="600"/>
+
+- UI test: Android Studio does not show coverage for UI test, so we aim to cover all the possible cases which can occur in frontend. As a result, we tested 99 cases and check all tests are passed.
+
 ### 2. User Acceptance Test
 
-Please refer to the `Requirements and Specifications` document to see more details about each story.
+- You can see UAT result on this link (google sheet): [UAT result](https://docs.google.com/spreadsheets/d/12p2BqwzDBqiw2F6s_4j6pNaTkxWrLNac/edit#gid=1626487064)                 
+- Please refer to the `Requirements and Specifications` document to see more details about each story.
 
 Story #1-1: Sign up as an individual user.
 
