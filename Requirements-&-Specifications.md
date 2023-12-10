@@ -23,6 +23,9 @@ update Functional Requirements to the latest version.
 **Rev. 2023/12/10 06:06 ver 1.5(By Seongjun Jo)**.  
 update Competitive Landscape.      
 
+**Rev. 2023/12/10 19:18 ver 1.6(By Seongjun Jo)**.  
+update user Interface Requirements.      
+
 # Members
 
 안유리, 윤동현, 이성민, 이준영, 조성준
@@ -675,7 +678,7 @@ The scenario for pressing the like button on an event is similar, but instead of
 
 ## User Interface Requirements
 
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/c5c42fa6-c6e4-4fd5-915b-24e2b0860060)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/55e00d6d-6065-4b20-acb2-cbef0dd655ab)
 
 ![image](https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/e690bf87-c1fc-4800-b0cd-eae709fbdea1)
 
