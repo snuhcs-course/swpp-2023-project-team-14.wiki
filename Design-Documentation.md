@@ -9,26 +9,29 @@ Update System Architecture.
 Removed redundant data model specification.  
 Update API & external library usage details.  
 
-**Rev. 2023/11/09 18:21 ver 1.2 (By Jun-Young Lee)**.      
+**Rev. 2023/11/09 ver 1.2 (By Jun-Young Lee)**.      
 Edit five key user stories.    
 Fully remove comments in frontend components.  
 Delete settings feature.   
 
-**Rev. 2023/11/19 17:31 ver 1.3 (By Jun-Young Lee)**.      
+**Rev. 2023/11/19 ver 1.3 (By Jun-Young Lee)**.      
 Modify urls for backend api. 
 
-**Rev. 2023/12/03 23:38 ver 1.4 (By SeongJun Jo)**.   
-update system architecture   
+**Rev. 2023/12/03 ver 1.4 (By SeongJun Jo)**.      
 update backend class diagrams    
 update implementation details      
 
-**Rev. 2023/12/05 21:45 ver 1.5 (By SeongJun Jo)**.   
+**Rev. 2023/12/05 ver 1.5 (By SeongJun Jo)**.   
 update frontend class diagrams    
 
-**Rev. 2023/12/06 20:21 ver 1.6 (By SeongJun Jo)**.   
+**Rev. 2023/12/06 ver 1.6 (By Songmin Lee)**.   
+update system architecture
+minor modification to backend class diagrams
+    
+**Rev. 2023/12/06 ver 1.7 (By SeongJun Jo)**.   
 minor update frontend class diagrams    
 
-**Rev. 2023/12/10 19:05 ver 1.7 (By SeongJun Jo)**.   
+**Rev. 2023/12/10 ver 1.8 (By SeongJun Jo)**.   
 update frontend testing plan    
 
 # Members
