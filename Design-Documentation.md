@@ -401,11 +401,11 @@ During each iteration, we will test the code with the following frameworks.
 
 ### Frontend
 
-<img src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/beb8c270-ee3c-41b5-b9ef-4615a0a65d76" width="700" height="600"/>
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/1e522bc1-767d-4563-9b67-f22cb69fe222" width="700" height="600"/>
 
 - Unit test: We aim to achieve 70% ~ 80% coverage for all classes we can test
 
-<img src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/abb68249-a4d5-4296-aa10-856301daa683" width="800" height="600"/>
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/8ed9234d-2333-4366-b8d6-dec978b2af6d" width="800" height="600"/>
 
 - UI test: Android Studio does not show coverage for UI test, so we aim to cover all the possible cases which can occur in frontend. As a result, we tested 99 cases and check all tests are passed.
 
