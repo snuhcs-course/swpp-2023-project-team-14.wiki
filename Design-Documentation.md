@@ -17,21 +17,24 @@ Delete settings feature.
 **Rev. 2023/11/19 ver 1.3 (By Jun-Young Lee)**.      
 Modify urls for backend api. 
 
-**Rev. 2023/12/03 ver 1.4 (By SeongJun Jo)**.      
-update backend class diagrams    
-update implementation details      
+**Rev. 2023/12/03 ver 1.4 (By SeongJun Jo)**.          
+update implementation details. 
 
-**Rev. 2023/12/05 ver 1.5 (By SeongJun Jo)**.   
+**Rev. 2023/12/03 ver 1.5 (By Songmin Lee)**.      
+update system architecture.    
+update backend class diagrams.       
+
+**Rev. 2023/12/05 ver 1.6 (By SeongJun Jo)**.   
 update frontend class diagrams    
     
-**Rev. 2023/12/06 ver 1.6 (By SeongJun Jo)**.   
-minor update frontend class diagrams 
+**Rev. 2023/12/06 ver 1.7 (By SeongJun Jo)**.   
+minor update to frontend class diagrams 
 
-**Rev. 2023/12/06 ver 1.7 (By Songmin Lee)**.   
-update system architecture   
+**Rev. 2023/12/06 ver 1.8 (By Songmin Lee)**.   
+minor update to system architecture   
 minor modification to backend class diagrams   
 
-**Rev. 2023/12/10 ver 1.8 (By SeongJun Jo)**.   
+**Rev. 2023/12/10 ver 1.9 (By SeongJun Jo)**.   
 update frontend testing plan    
 
 # Members
