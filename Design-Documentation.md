@@ -37,6 +37,9 @@ minor modification to backend class diagrams
 **Rev. 2023/12/10 ver 1.9 (By SeongJun Jo)**.   
 update frontend testing plan    
 
+**Rev. 2023/12/10 ver 1.10 (By Donghyun Yun)**.
+update backend testing plan
+
 # Members
 
 안유리, 윤동현, 이성민, 이준영, 조성준
@@ -408,6 +411,11 @@ During each iteration, we will test the code with the following frameworks.
 <img src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/114854099/8ed9234d-2333-4366-b8d6-dec978b2af6d" width="800" height="600"/>
 
 - UI test: Android Studio does not show coverage for UI test, so we aim to cover all the possible cases which can occur in frontend. As a result, we tested 99 cases and check all tests are passed.
+
+### Backend
+<img width="336" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-14/assets/121419152/920e4985-aa58-4222-8cca-956bd048a557">
+
+- Unit test: We aim to achieve 70% ~ 80% coverage for all classes we can test. 
 
 ### 2. User Acceptance Test
 
