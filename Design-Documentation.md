@@ -25,7 +25,7 @@ update implementation details
 update frontend class diagrams    
 
 **Rev. 2023/12/06 ver 1.6 (By Songmin Lee)**.   
-update system architecture
+update system architecture   
 minor modification to backend class diagrams
     
 **Rev. 2023/12/06 ver 1.7 (By SeongJun Jo)**.   
